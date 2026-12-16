@@ -16,14 +16,18 @@ class YOLOX(nn.Module):
         decision_gate_uncertainty_upper=0.30,
         empty_sky_threshold=0.25,
         early_exit_layer="dark3",
-        early_exit_enabled=False
+        early_exit_enabled=False,
+        early_head_depthwise=False,
+        strict_empty_exit=True,
     ):
         super().__init__()
         self.backbone = backbone or YOLOPAFPN()
         self.head = head or YOLOXHead(80)
         self.early_exit_layer = early_exit_layer
         self.early_exit_enabled = early_exit_enabled
+        self.strict_empty_exit = strict_empty_exit
         self.last_early_exit = None
+        self.last_exit_reason = "Full_disabled"
 
         layer_to_idx = {"dark3": 0, "dark4": 1, "dark5": 2}
         ch_idx = layer_to_idx[self.early_exit_layer]
@@ -33,7 +37,8 @@ class YOLOX(nn.Module):
                 num_classes=self.head.num_classes,
                 width=self.head.width,
                 in_channels=[early_channels],
-                act=self.head.act
+                act=self.head.act,
+                depthwise=early_head_depthwise,
             )
 
         self.decision_gate = EarlyExitDecisionModule(
@@ -72,9 +77,17 @@ class YOLOX(nn.Module):
             
             if self.decision_gate(early_predictions, img_hw):
                 self.last_early_exit = True
+                self.last_exit_reason = self.decision_gate.last_reason
+                if self.strict_empty_exit and self.last_exit_reason == "EE_empty":
+                    early_predictions = early_predictions.clone()
+                    early_predictions[..., 4] = 0.0
                 return early_predictions
 
             self.last_early_exit = False
+            self.last_exit_reason = self.decision_gate.last_reason
+        else:
+            self.last_early_exit = False
+            self.last_exit_reason = "Full_disabled"
 
         if dark4_features is None:
             dark4_features = self.backbone.backbone.dark4(dark3_features)

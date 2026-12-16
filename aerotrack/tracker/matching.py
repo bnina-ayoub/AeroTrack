@@ -209,7 +209,7 @@ def nwd_distance(atracks, btracks, C=12.8):
 
     # Exécution ultra-rapide si compilé
     if nwd_distance_c is not None:
-        return nwd_distance_c(tlwhs_a, tlwhs_b, C)
+        return nwd_distance_c(tlwhs_a, tlwhs_b, float(C))
 
     # Repli NumPy classique si échec (Plan B)
     cx_a = tlwhs_a[:, 0] + tlwhs_a[:, 2] / 2.0
@@ -229,7 +229,97 @@ def nwd_distance(atracks, btracks, C=12.8):
     w_half_b, h_half_b = w_half_b[np.newaxis, :], h_half_b[np.newaxis, :]
 
     W2_sq = (cx_a - cx_b)**2 + (cy_a - cy_b)**2 + (w_half_a - w_half_b)**2 + (h_half_a - h_half_b)**2
-    nwd = np.exp(-np.sqrt(W2_sq) / C)
+    nwd = np.exp(-np.sqrt(W2_sq) / float(C))
 
     return 1.0 - nwd
+
+
+def _extract_tlbrs(tracks):
+    if len(tracks) == 0:
+        return np.zeros((0, 4), dtype=np.float64)
+    if isinstance(tracks[0], np.ndarray):
+        return np.asarray(tracks, dtype=np.float64).reshape(-1, 4)
+    return np.asarray([track.tlbr for track in tracks], dtype=np.float64).reshape(-1, 4)
+
+
+def cbiou_distance(atracks, btracks, buffer_ratio=0.3):
+    """Buffered IoU (C-BIoU, Yang et al., WACV 2023): expand each box by buffer_ratio on all sides."""
+    if len(atracks) == 0 or len(btracks) == 0:
+        return np.zeros((len(atracks), len(btracks)), dtype=np.float64)
+    a = _extract_tlbrs(atracks).copy()
+    b = _extract_tlbrs(btracks).copy()
+    aw, ah = a[:, 2] - a[:, 0], a[:, 3] - a[:, 1]
+    bw, bh = b[:, 2] - b[:, 0], b[:, 3] - b[:, 1]
+    a[:, 0] -= buffer_ratio * aw
+    a[:, 1] -= buffer_ratio * ah
+    a[:, 2] += buffer_ratio * aw
+    a[:, 3] += buffer_ratio * ah
+    b[:, 0] -= buffer_ratio * bw
+    b[:, 1] -= buffer_ratio * bh
+    b[:, 2] += buffer_ratio * bw
+    b[:, 3] += buffer_ratio * bh
+    _ious = ious(a, b)
+    return 1.0 - _ious
+
+
+def giou_distance(atracks, btracks):
+    """Generalized IoU cost mapped to [0, 1] as (1 - GIoU) / 2."""
+    if len(atracks) == 0 or len(btracks) == 0:
+        return np.zeros((len(atracks), len(btracks)), dtype=np.float64)
+    a = _extract_tlbrs(atracks)[:, np.newaxis, :]
+    b = _extract_tlbrs(btracks)[np.newaxis, :, :]
+
+    ix1 = np.maximum(a[..., 0], b[..., 0])
+    iy1 = np.maximum(a[..., 1], b[..., 1])
+    ix2 = np.minimum(a[..., 2], b[..., 2])
+    iy2 = np.minimum(a[..., 3], b[..., 3])
+    inter = np.maximum(0.0, ix2 - ix1) * np.maximum(0.0, iy2 - iy1)
+
+    area_a = np.maximum(0.0, a[..., 2] - a[..., 0]) * np.maximum(0.0, a[..., 3] - a[..., 1])
+    area_b = np.maximum(0.0, b[..., 2] - b[..., 0]) * np.maximum(0.0, b[..., 3] - b[..., 1])
+    union = area_a + area_b - inter + 1e-12
+    iou_val = inter / union
+
+    cx1 = np.minimum(a[..., 0], b[..., 0])
+    cy1 = np.minimum(a[..., 1], b[..., 1])
+    cx2 = np.maximum(a[..., 2], b[..., 2])
+    cy2 = np.maximum(a[..., 3], b[..., 3])
+    c_area = np.maximum(0.0, cx2 - cx1) * np.maximum(0.0, cy2 - cy1) + 1e-12
+
+    giou = iou_val - (c_area - union) / c_area
+    return np.clip((1.0 - giou) / 2.0, 0.0, 1.0)
+
+
+def diou_distance(atracks, btracks):
+    """Distance-IoU cost mapped to [0, 1] as (1 - DIoU) / 2."""
+    if len(atracks) == 0 or len(btracks) == 0:
+        return np.zeros((len(atracks), len(btracks)), dtype=np.float64)
+    a = _extract_tlbrs(atracks)[:, np.newaxis, :]
+    b = _extract_tlbrs(btracks)[np.newaxis, :, :]
+
+    ix1 = np.maximum(a[..., 0], b[..., 0])
+    iy1 = np.maximum(a[..., 1], b[..., 1])
+    ix2 = np.minimum(a[..., 2], b[..., 2])
+    iy2 = np.minimum(a[..., 3], b[..., 3])
+    inter = np.maximum(0.0, ix2 - ix1) * np.maximum(0.0, iy2 - iy1)
+
+    area_a = np.maximum(0.0, a[..., 2] - a[..., 0]) * np.maximum(0.0, a[..., 3] - a[..., 1])
+    area_b = np.maximum(0.0, b[..., 2] - b[..., 0]) * np.maximum(0.0, b[..., 3] - b[..., 1])
+    union = area_a + area_b - inter + 1e-12
+    iou_val = inter / union
+
+    acx = (a[..., 0] + a[..., 2]) * 0.5
+    acy = (a[..., 1] + a[..., 3]) * 0.5
+    bcx = (b[..., 0] + b[..., 2]) * 0.5
+    bcy = (b[..., 1] + b[..., 3]) * 0.5
+    rho2 = (acx - bcx) ** 2 + (acy - bcy) ** 2
+
+    cx1 = np.minimum(a[..., 0], b[..., 0])
+    cy1 = np.minimum(a[..., 1], b[..., 1])
+    cx2 = np.maximum(a[..., 2], b[..., 2])
+    cy2 = np.maximum(a[..., 3], b[..., 3])
+    c2 = (cx2 - cx1) ** 2 + (cy2 - cy1) ** 2 + 1e-12
+
+    diou = iou_val - rho2 / c2
+    return np.clip((1.0 - diou) / 2.0, 0.0, 1.0)
 

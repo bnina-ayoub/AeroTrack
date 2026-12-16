@@ -64,26 +64,31 @@ with open("README.md", "r") as f:
 # 1. On récupère les extensions existantes de YOLOX (désormais aerotrack)
 ext_modules = get_extensions()
 
+import sys
+
 build_ext_mode = os.environ.get("AEROTRACK_BUILD_EXT", "auto").lower()
 is_arm_platform = any(token in os.uname().machine.lower() for token in ("aarch64", "arm64", "armv8"))
-disable_native_extensions = build_ext_mode in {"0", "false", "no", "off"} or (build_ext_mode == "auto" and is_arm_platform)
+is_legacy_py = sys.version_info < (3, 8)
+# On Jetson Nano (Python 3.6 ARM64), native C++ extensions are disabled by default;
+# on modern ARM64 (e.g. Jetson Orin/Thor, Python 3.8+) and x86_64, build Cython NWD automatically.
+disable_cpp_extensions = build_ext_mode in {"0", "false", "no", "off"} or (build_ext_mode == "auto" and is_arm_platform)
+disable_cython_nwd = build_ext_mode in {"0", "false", "no", "off"} or (build_ext_mode == "auto" and is_arm_platform and is_legacy_py)
 
-if disable_native_extensions:
+if disable_cpp_extensions:
     ext_modules = []
 
-# 2. On déclare notre nouvelle extension Cython NWD avec les nouveaux chemins
-if not disable_native_extensions:
+# 2. Declare the Cython NWD extension (works on x86_64 and modern ARM64 like Jetson Thor)
+if not disable_cython_nwd:
     nwd_extension = Extension(
         name="aerotrack.tracker.cython_nwd",
         sources=["aerotrack/tracker/cython_nwd.pyx"],
         include_dirs=[numpy.get_include()]
     )
-
-# 3. On fusionne les deux processus de compilation
-if not disable_native_extensions:
     ext_modules.extend(cythonize([nwd_extension], compiler_directives={'language_level': "3"}))
 else:
-    print("AeroTrack: native extensions disabled for this platform; using Python fallbacks.")
+    print("AeroTrack: native Cython extensions disabled for this platform; using NumPy fallback.")
+
+disable_native_extensions = disable_cpp_extensions and disable_cython_nwd
 
 setup_kwargs = {
     "name": "aerotrack",

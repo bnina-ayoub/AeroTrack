@@ -1,0 +1,32 @@
+{
+  "original_single_28.24G": {
+    "exit_rate_%": 0.0,
+    "GFLOPs": 28.24,
+    "IDF1": 76.32,
+    "MOTA": 72.5,
+    "HOTA": 58.582,
+    "DetA": 54.971,
+    "AssA": 63.842,
+    "LocA": 78.905,
+    "IDS": 160,
+    "FP": 1099,
+    "FN": 9176,
+    "GPU_Latency_ms": 15.565,
+    "E2E_Latency_ms": 27.775
+  },
+  "early_exit_29.09G": {
+    "exit_rate_%": 30.76,
+    "GFLOPs": 29.09,
+    "IDF1": 75.09,
+    "MOTA": 71.6,
+    "HOTA": 57.745,
+    "DetA": 54.693,
+    "AssA": 62.136,
+    "LocA": 78.896,
+    "IDS": 207,
+    "FP": 1383,
+    "FN": 9187,
+    "GPU_Latency_ms": 16.171,
+    "E2E_Latency_ms": 28.431
+  }
+}

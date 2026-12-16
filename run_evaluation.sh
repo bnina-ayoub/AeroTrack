@@ -1,56 +1,90 @@
 #!/bin/bash
+set -euo pipefail
 
 # ==============================================================================
-# Script d'automatisation des évaluations : Distance (IoU/NWD) x Early Exit
+# Portable AeroTrack Evaluation Script (x86_64 GPU / Jetson Nano / Jetson Thor)
+# Usage:
+#   ./run_evaluation.sh uavswarm
+#   ./run_evaluation.sh dut
 # ==============================================================================
 
-# 1. Variables de configuration (À ajuster selon ton projet)
-EXP_FILE="exps/dut_anti_uav.py"
-CKPT_FILE="early_exit_weights.pth" # <-- Remplace ceci par le chemin exact de tes poids
-DUT_SEED=42
-DUT_SEQUENCES=5
+if [[ $# -lt 1 ]]; then
+    echo "Usage: $0 {uavswarm|dut} [extra track.py args]" >&2
+    exit 2
+fi
 
-~/AeroTrack/venv/bin/python tools/format_dut_dataset.py \
-    --seed "$DUT_SEED" \
-    --num-sequences "$DUT_SEQUENCES"
+DATASET_ARG="${1,,}"
+shift || true
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+PYTHON_BIN="${PYTHON_BIN:-$SCRIPT_DIR/venv/bin/python}"
+if [[ ! -x "$PYTHON_BIN" ]]; then
+    PYTHON_BIN="$(command -v python3 || command -v python)"
+fi
+
+DUT_SEED="${DUT_SEED:-42}"
+DUT_SEQUENCES="${DUT_SEQUENCES:-20}"
+USE_SUDO="${USE_SUDO:-auto}"
+
+if [[ "$USE_SUDO" == "auto" ]]; then
+    if command -v tegrastats >/dev/null 2>&1 && [[ "$(id -u)" -ne 0 ]]; then
+        SUDO_CMD="sudo"
+    else
+        SUDO_CMD=""
+    fi
+elif [[ "$USE_SUDO" == "1" || "$USE_SUDO" == "true" ]]; then
+    SUDO_CMD="sudo"
+else
+    SUDO_CMD=""
+fi
+
+case "$DATASET_ARG" in
+    uavswarm)
+        DATASET_NAME="UAVSwarm (36 test sequences)"
+        EXP_FILE="exps/aerotrack_proposed.py"
+        ;;
+    dut|dut-anti-uav|dut_anti_uav)
+        DATASET_NAME="DUT Anti-UAV ($DUT_SEQUENCES sequences)"
+        EXP_FILE="exps/dut_anti_uav.py"
+        "$PYTHON_BIN" tools/format_dut_dataset.py \
+            --seed "$DUT_SEED" \
+            --num-sequences "$DUT_SEQUENCES"
+        ;;
+    *)
+        echo "Unknown dataset: $DATASET_ARG" >&2
+        echo "Usage: $0 {uavswarm|dut}" >&2
+        exit 2
+        ;;
+esac
 
 echo "========================================================================"
-echo "🚀 Lancement des 4 expériences sur $DUT_SEQUENCES DUT sequences (seed=$DUT_SEED)"
+echo "AeroTrack Evaluation on $DATASET_NAME"
+echo "Python: $PYTHON_BIN"
 echo "========================================================================"
 
-# 2. Définition des paramètres à tester
 METRICS=("iou" "nwd")
-EARLY_EXITS=("" "--early_exit") # Une chaîne vide pour False, le flag pour True
 
-# 3. Boucles imbriquées pour croiser les paramètres
+# 1. Original exit-free single-engine baseline (28.24 GFLOPs) if built
+if [[ -f "baseline_single_fp16.trt" ]]; then
+    for METRIC in "${METRICS[@]}"; do
+        echo "--- Running: Original Single-Engine Baseline (28.24 GFLOPs) | $METRIC ---"
+        $SUDO_CMD "$PYTHON_BIN" tools/track.py \
+            --fp16 --fuse --trt --trt_mode single_baseline -d 1 -b 1 \
+            -f "$EXP_FILE" --distance "$METRIC" --monitor_energy "$@"
+    done
+fi
+
+# 2. Dual-engine exit-disabled (36.04 GFLOPs) & early-exit enabled (AeroTrack)
+EARLY_EXITS=("" "--early_exit")
 for METRIC in "${METRICS[@]}"; do
     for EE_FLAG in "${EARLY_EXITS[@]}"; do
-        
-        # Déterminer le nom du mode pour un affichage propre dans le terminal
-        if [ -z "$EE_FLAG" ]; then
-            MODE="Baseline (Early Exit: DESACTIVE)"
-        else
-            MODE="Proposé (Early Exit: ACTIVE)"
-        fi
-
-        echo ""
-        echo "------------------------------------------------------------------------"
-        echo "⏳ DÉMARRAGE : Distance = $METRIC | Mode = $MODE"
-        echo "💻 Commande exécutée : sudo ~/AeroTrack/venv/bin/python tools/track.py --fp16 --fuse --trt -d 1 -b 1 -f $EXP_FILE --distance $METRIC $EE_FLAG --monitor_energy data_num_workers 0 "
-        echo "------------------------------------------------------------------------"
-        echo ""
-        
-        # 4. Exécution réelle de la commande Python
-        sudo ~/AeroTrack/venv/bin/python tools/track.py --fp16 --fuse --trt -d 1 -b 1 -f $EXP_FILE --distance $METRIC $EE_FLAG --monitor_energy data_num_workers 0
-        
-        echo ""
-        echo "✅ TERMINÉ : Distance = $METRIC | Mode = $MODE"
-        echo "------------------------------------------------------------------------"
-        
+        MODE_DESC=$([[ -z "$EE_FLAG" ]] && echo "Exit-Disabled (36.04 GFLOPs)" || echo "AeroTrack Early-Exit Enabled")
+        echo "--- Running: $MODE_DESC | $METRIC ---"
+        $SUDO_CMD "$PYTHON_BIN" tools/track.py \
+            --fp16 --fuse --trt --trt_mode dual -d 1 -b 1 \
+            -f "$EXP_FILE" --distance "$METRIC" $EE_FLAG --monitor_energy "$@"
     done
 done
 
-echo ""
-echo "========================================================================"
-echo "🎉 Toutes les évaluations ont été exécutées avec succès !"
-echo "========================================================================"
+echo "All evaluations completed!"

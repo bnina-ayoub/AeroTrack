@@ -158,8 +158,9 @@ python tools/track.py \
 
 `--tracker` selects the tracking implementation. Available values are:
 
-- `bytetrack` (default): ByteTrack with the selected `--distance` metric.
+- `bytetrack` (default): ByteTrack with the selected `--distance` metric (`nwd`, `iou`, `cbiou`, `giou`, `diou`).
 - `sort`: SORT.
+- `ocsort`: OC-SORT.
 - `deepsort`: DeepSORT; provide ReID weights with `--reid-weights`.
 - `motdt`: MOTDT; provide ReID weights with `--reid-weights`.
 
@@ -214,29 +215,86 @@ The converted DUT data follows the same MOT-style layout as UAVSwarm:
 
 ---
 
-## TensorRT Edge Path (Optional)
+## Reproducing the Experiments on Any Hardware (RTX GPU, Jetson Nano, Jetson Thor/Orin)
 
-1) Export dual ONNX graphs:
+The same scripts run on every platform. Engines are **never portable**: a TensorRT engine must be built on the device that will run it. Engines are stored in `engines/<tag>/`, where `<tag>` comes from `get_engine_tag()` (GPU name + compute capability + TensorRT major, e.g. `nvidiageforcertx5050_sm_120_trt11`).
 
-```bash
-python aerotrack/models/export_dual.py
-```
+| Platform | OS / Python / TensorRT | Notes |
+|:---|:---|:---|
+| x86_64 RTX GPU | Ubuntu, Python 3.8+, TRT 8-11 | `pip install -r requirements.txt` |
+| Jetson Nano | JetPack 4.x, Python 3.6, TRT 8 | Native C++ ops are skipped automatically (`setup.py`); use the JetPack `torch` wheel and system TensorRT/pycuda; `requirements.txt` may need version pins for Python 3.6 |
+| Jetson Thor / Orin | JetPack 6+/7, Python 3.8+, TRT 10/11 | Uses `execute_async_v3`; install NVIDIA's Jetson `torch` wheel, not the PyPI one |
 
-2) Build TensorRT engines:
-
-```bash
-python tools/build_dual_trt.py
-```
-
-3) Evaluate with TensorRT:
+### Step 0 - Environment and power mode (Jetson)
 
 ```bash
-python tools/track.py \
-  -f exps/aerotrack_proposed.py \
-  -d 1 -b 1 \
-  --trt --fp16 --fuse \
-  --distance nwd --early_exit
+git clone --recursive https://github.com/bnina-ayoub/AeroTrack.git && cd AeroTrack
+pip install -r requirements.txt          # on Jetson, keep the JetPack torch/torchvision/tensorrt
+pip install -v -e . --no-build-isolation
+
+# Jetson only: fix clocks so repeated runs are comparable, and log the power mode used
+sudo nvpmodel -q            # note the mode (e.g. MAXN)
+sudo jetson_clocks
 ```
+
+Datasets and weights are not in git. Place them as in "Dataset Format" and put `baseline_model.pth` and `early_exit_head_dark3.pth` in `weights/`.
+
+### Step 1 - Export ONNX (once, any machine; or on the target)
+
+```bash
+python aerotrack/models/export_dual.py -f exps/aerotrack_proposed.py \
+  -c weights/early_exit_head_dark3.pth --out_dir onnx/
+```
+
+This writes the early-stage, deep-stage and exit-free single-detector ONNX graphs. The ONNX files can be copied between machines.
+
+### Step 2 - Build engines ON the target device
+
+```bash
+python tools/build_dual_trt.py --onnx_dir onnx/ --workspace_gb 2
+```
+
+By default, engines are written to `engines/<tag>/` (auto-detected via `get_engine_tag()`). Use `--workspace_gb 1` on a 4 GB Jetson Nano if the build runs out of memory, or `--fp32` to disable FP16.
+
+### Step 3 - Run the experiments
+
+All benchmark and analysis scripts auto-detect `engines/<tag>/` and write outputs to `results/<tag>/`, so no platform-specific paths need to be edited:
+
+```bash
+# 5-repeat latency / E2E / power / energy / throttling table (Table V: Original 28.24G vs Exit-Disabled 36.04G vs AeroTrack)
+python tools/benchmark_repeated.py --repeats 5
+
+# Threshold sweep, rule ablation, C-BIoU/GIoU/DIoU, SORT/OC-SORT, exit-head AP & FP breakdown
+python tools/run_revision_analysis.py
+
+# Cross-dataset benchmark (all 20 DUT Anti-UAV sequences)
+python tools/eval_dut_full20.py
+```
+
+To run a single evaluation directly with `tools/track.py` (including controlled DeepSORT):
+
+```bash
+TAG=$(python -c "from aerotrack.utils.platform import get_engine_tag as t; print(t())")
+
+# Original single-engine detector (28.24 GFLOPs)
+python tools/track.py -f exps/aerotrack_proposed.py -d 1 -b 1 --fp16 --fuse --trt \
+  --trt_mode single_baseline --trt_single engines/$TAG/baseline_single_fp16.trt \
+  --distance nwd --compute_hota --monitor_energy -expn single_nwd
+
+# AeroTrack adaptive early-exit dual-engine
+python tools/track.py -f exps/aerotrack_proposed.py -d 1 -b 1 --fp16 --fuse --trt \
+  --trt_mode dual --trt_early engines/$TAG/early_stage_fp16.trt --trt_deep engines/$TAG/deep_stage_fp16.trt \
+  --early_exit --distance nwd --compute_hota --monitor_energy -expn aerotrack_nwd
+```
+
+Results are written to `YOLOX_outputs/<experiment>_<tracker>_<mode>_<distance>/` (`mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `early_exit_stats.csv`) and the platform summaries to `results/<tag>/` (`benchmarks/repeated_benchmark_summary.json`, `revision_analysis_summary.json`, `dut_full20/dut_full20_summary.json`).
+
+### What is measured differently per platform
+
+- **Power/energy** (`aerotrack/utils/energy.py`): Jetson uses `tegrastats` (Nano: `POM_5V_IN`; Orin/Thor: `VDD_IN`); discrete GPUs use `nvidia-smi power.draw`. Numbers from different rails are not directly comparable, so report them separately.
+- **Throttling**: clocks, temperature and throttle flags are logged into `mot_evaluation_metrics.csv` (`Throttling_Detected`, `Throttle_Reasons`). Check the Jetson power supply (5V/4A barrel jack on Nano) before trusting results.
+- **Early-exit count** can differ by a few frames between platforms because FP16 kernels differ; report it per platform.
+- The Isaac Sim closed loop (`ros2_ws/isaac_track.py`) needs a live Isaac Sim + ROS 2 session and is not part of the scripted benchmarks above.
 
 ---
 

@@ -1,0 +1,61 @@
+{
+  "num_sequences": 20,
+  "num_frames": 24804,
+  "num_annotations": 22218,
+  "mean_box_area_640_px2": 754.1,
+  "median_box_area_640_px2": 405.8,
+  "runs": {
+    "dut20_original_single_nwd": {
+      "exit_rate_%": 0.0,
+      "GFLOPs": 28.24,
+      "GPU_Latency_ms": 1797414258095.922,
+      "E2E_Latency_ms": 1797414258103.917,
+      "MOTA": 36.9,
+      "IDF1": 38.97,
+      "HOTA": 28.074,
+      "DetA": 28.339,
+      "AssA": 28.005,
+      "AP50": 18.75,
+      "AP50_95": 5.16
+    },
+    "dut20_exit_disabled_nwd": {
+      "exit_rate_%": 0.0,
+      "GFLOPs": 36.04,
+      "GPU_Latency_ms": 1797414258099.739,
+      "E2E_Latency_ms": 1797414258113.829,
+      "MOTA": 36.91,
+      "IDF1": 38.97,
+      "HOTA": 28.074,
+      "DetA": 28.339,
+      "AssA": 28.006,
+      "AP50": 18.75,
+      "AP50_95": 5.16
+    },
+    "dut20_ee_zeroshot_1005_nwd": {
+      "exit_rate_%": 23.74,
+      "GFLOPs": 30.68,
+      "GPU_Latency_ms": 6.971,
+      "E2E_Latency_ms": 17.485,
+      "MOTA": 30.97,
+      "IDF1": 37.1,
+      "HOTA": 27.054,
+      "DetA": 27.224,
+      "AssA": 27.037,
+      "AP50": 18.67,
+      "AP50_95": 5.37
+    },
+    "dut20_ee_calibrated_524_nwd": {
+      "exit_rate_%": 13.57,
+      "GFLOPs": 32.98,
+      "GPU_Latency_ms": 5.775,
+      "E2E_Latency_ms": 12.89,
+      "MOTA": 35.15,
+      "IDF1": 38.64,
+      "HOTA": 27.857,
+      "DetA": 28.328,
+      "AssA": 27.572,
+      "AP50": 19.56,
+      "AP50_95": 5.53
+    }
+  }
+}

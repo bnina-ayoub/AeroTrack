@@ -25,3 +25,17 @@ Thumbs.db
 # Build artifacts
 build/
 *.so
+
+# Cross-platform TensorRT engines, ONNX graphs & heavy revision caches
+engines/
+onnx/
+*.trt
+*.onnx
+*.pkl
+YOLOX_outputs_oct17_root/
+YOLOX_outputs_C12.8/
+other runs/
+results/*/benchmarks/bench_*/
+results/*/dut_full20/dut20_*/
+results/*/deepsort/
+results/*/tracks_*/

@@ -352,18 +352,24 @@ class EarlyExitDecisionModule(nn.Module):
         uncertainty_lower=0.25,
         uncertainty_upper=0.60,
         empty_sky_threshold=0.1,
+        enable_empty_rule=True,
+        enable_area_guard=True,
+        enable_uncertainty_band=True,
     ):
         super().__init__()
         self.min_confidence = min_confidence
         self.max_area = max_area
         self.uncertainty_lower = uncertainty_lower
         self.uncertainty_upper = uncertainty_upper
-        # new: if the maximum objectness is below this, treat as empty sky -> early exit
+        # if the maximum objectness is below this, treat as empty sky -> early exit
         self.empty_sky_threshold = empty_sky_threshold
+        self.enable_empty_rule = enable_empty_rule
+        self.enable_area_guard = enable_area_guard
+        self.enable_uncertainty_band = enable_uncertainty_band
+        self.last_reason = "Full_disabled"
 
     def forward(self, predictions: torch.Tensor, img_hw: tuple) -> bool:
-        # predictions: [B, N, 5+cls], use per-batch or whole-batch stats as before
-        H, W = img_hw
+        # predictions: [B, N, 5+cls], decoded in pixels with sigmoid objectness
         objectness_scores = predictions[..., 4]
         widths = predictions[..., 2]
         heights = predictions[..., 3]
@@ -371,28 +377,34 @@ class EarlyExitDecisionModule(nn.Module):
         box_areas = widths * heights
 
         # 1) Empty-sky fast path: if even the maximum objectness is very low,
-        #    we can confidently early-exit and skip the expensive neck/head.
-        if objectness_scores.max() < self.empty_sky_threshold:
+        #    early-exit and skip the expensive neck/head (return no detection).
+        if self.enable_empty_rule and objectness_scores.max() < self.empty_sky_threshold:
+            self.last_reason = "EE_empty"
             return True
 
         # 2) If there are no confident detections (above min_confidence),
-        #    treat the frame as ambiguous and do the full network.
+        #    treat the frame as ambiguous and run the full network.
         confident_mask = objectness_scores > self.min_confidence
         if not confident_mask.any():
+            self.last_reason = "Full_no_conf"
             return False
 
-        # 3) If there are confident detections but some are unreasonably large,
-        #    avoid early exit (likely false positives / big objects need full head).
-        if (box_areas[confident_mask] > self.max_area).any():
+        # 3) If there are confident detections that exceed max_area,
+        #    run the full network for larger receptive field context.
+        if self.enable_area_guard and (box_areas[confident_mask] > self.max_area).any():
+            self.last_reason = "Full_large_area"
             return False
 
         # 4) Uncertainty check: if any anchor falls into the uncertainty band,
-        #    avoid early exit and run full network.
-        has_high_uncertainty_regions = (
-            ((objectness_scores > self.uncertainty_lower) & (objectness_scores < self.uncertainty_upper))
-        ).any()
-        if has_high_uncertainty_regions:
-            return False
+        #    run the full network.
+        if self.enable_uncertainty_band:
+            has_high_uncertainty_regions = (
+                ((objectness_scores > self.uncertainty_lower) & (objectness_scores < self.uncertainty_upper))
+            ).any()
+            if has_high_uncertainty_regions:
+                self.last_reason = "Full_uncertain"
+                return False
 
-        # All checks passed -> early exit
+        # All checks passed -> early exit with confident small-target predictions
+        self.last_reason = "EE_confident"
         return True

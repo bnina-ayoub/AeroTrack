@@ -5,7 +5,8 @@ class Exp(UAVSwarmBaseExperiment):
     def __init__(self):
         super().__init__()
         self.exp_name = "aerotrack"
-        self.full_network_gflops = 36.14
+        self.base_network_gflops = 28.24
+        self.full_network_gflops = 36.04
         self.p3_only_gflops = 13.46
         self.decision_gate_min_confidence = 0.75
         self.decision_gate_max_area = 1005.0

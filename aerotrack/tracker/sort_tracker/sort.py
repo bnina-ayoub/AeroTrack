@@ -206,15 +206,22 @@ class Sort(object):
     """
     self.frame_count += 1
     # post_process detections
-    output_results = output_results.cpu().numpy()
-    scores = output_results[:, 4] * output_results[:, 5]
-    bboxes = output_results[:, :4]  # x1y1x2y2
-    img_h, img_w = img_info[0], img_info[1]
-    scale = min(img_size[0] / float(img_h), img_size[1] / float(img_w))
-    bboxes /= scale
-    dets = np.concatenate((bboxes, np.expand_dims(scores, axis=-1)), axis=1)
-    remain_inds = scores > self.det_thresh
-    dets = dets[remain_inds]
+    if output_results is None or len(output_results) == 0:
+      dets = np.empty((0, 5))
+    else:
+      if hasattr(output_results, "cpu"):
+        output_results = output_results.cpu().numpy()
+      if output_results.shape[1] == 5:
+        scores = output_results[:, 4]
+      else:
+        scores = output_results[:, 4] * output_results[:, 5]
+      bboxes = output_results[:, :4].copy()  # x1y1x2y2
+      img_h, img_w = img_info[0], img_info[1]
+      scale = min(img_size[0] / float(img_h), img_size[1] / float(img_w))
+      bboxes /= scale
+      dets = np.concatenate((bboxes, np.expand_dims(scores, axis=-1)), axis=1)
+      remain_inds = scores > self.det_thresh
+      dets = dets[remain_inds]
     # get predicted locations from existing trackers.
     trks = np.zeros((len(self.trackers), 5))
     to_del = []

@@ -1,0 +1,58 @@
+{
+  "pan_without_ema": {
+    "duration_s": 32.34,
+    "rms_error_all_px": 93.67,
+    "rms_error_after_5s_px": 88.06,
+    "peak_error_px": 299.84,
+    "initial_peak_px": 299.84,
+    "overshoot_px": 95.76,
+    "overshoot_pct": 31.9,
+    "time_to_32px_band_s": 0.98,
+    "settling_within_10s_s": 9.99,
+    "peak_velocity_rads": 3.47,
+    "mean_abs_vel_step_rads": 0.0759,
+    "std_vel_step_rads": 0.1329
+  },
+  "pan_with_ema": {
+    "duration_s": 32.56,
+    "rms_error_all_px": 95.08,
+    "rms_error_after_5s_px": 89.05,
+    "peak_error_px": 297.5,
+    "initial_peak_px": 297.5,
+    "overshoot_px": 102.94,
+    "overshoot_pct": 34.6,
+    "time_to_32px_band_s": 1.06,
+    "settling_within_10s_s": 9.98,
+    "peak_velocity_rads": 3.38,
+    "mean_abs_vel_step_rads": 0.0565,
+    "std_vel_step_rads": 0.0864
+  },
+  "tilt_without_ema": {
+    "duration_s": 32.34,
+    "rms_error_all_px": 28.49,
+    "rms_error_after_5s_px": 9.45,
+    "peak_error_px": 201.27,
+    "initial_peak_px": 201.27,
+    "overshoot_px": 26.04,
+    "overshoot_pct": 12.9,
+    "time_to_32px_band_s": 0.77,
+    "settling_within_10s_s": 6.69,
+    "peak_velocity_rads": 0.4,
+    "mean_abs_vel_step_rads": 0.0031,
+    "std_vel_step_rads": 0.0079
+  },
+  "tilt_with_ema": {
+    "duration_s": 32.56,
+    "rms_error_all_px": 28.26,
+    "rms_error_after_5s_px": 8.57,
+    "peak_error_px": 189.58,
+    "initial_peak_px": 189.58,
+    "overshoot_px": 15.56,
+    "overshoot_pct": 8.2,
+    "time_to_32px_band_s": 0.8,
+    "settling_within_10s_s": 6.53,
+    "peak_velocity_rads": 0.38,
+    "mean_abs_vel_step_rads": 0.0024,
+    "std_vel_step_rads": 0.007
+  }
+}
