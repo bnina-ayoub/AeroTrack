@@ -215,15 +215,15 @@ The converted DUT data follows the same MOT-style layout as UAVSwarm:
 
 ---
 
-## Reproducing the Experiments on Any Hardware (RTX GPU, Jetson Nano, Jetson Thor/Orin)
+## Reproducing the Experiments on Any Hardware (x86_64 & Embedded ARM64/Jetson)
 
-The same scripts run on every platform. Engines are **never portable**: a TensorRT engine must be built on the device that will run it. Engines are stored in `engines/<tag>/`, where `<tag>` comes from `get_engine_tag()` (GPU name + compute capability + TensorRT major, e.g. `nvidiageforcertx5050_sm_120_trt11`).
+The same scripts run on any CUDA-capable platform (`x86_64` desktop/server GPUs or `ARM64`/Jetson edge boards). Because TensorRT engines are **never portable** across GPU architectures or TensorRT versions, engines are built locally on the target device under `engines/<tag>/`, where `<tag>` is auto-detected from the device's GPU name, CUDA compute capability, and TensorRT major version.
 
-| Platform | OS / Python / TensorRT | Notes |
+| Platform Class | Typical Environment | Notes |
 |:---|:---|:---|
-| x86_64 RTX GPU | Ubuntu, Python 3.8+, TRT 8-11 | `pip install -r requirements.txt` |
-| Jetson Nano | JetPack 4.x, Python 3.6, TRT 8 | Native C++ ops are skipped automatically (`setup.py`); use the JetPack `torch` wheel and system TensorRT/pycuda; `requirements.txt` may need version pins for Python 3.6 |
-| Jetson Thor / Orin | JetPack 6+/7, Python 3.8+, TRT 10/11 | Uses `execute_async_v3`; install NVIDIA's Jetson `torch` wheel, not the PyPI one |
+| x86_64 GPU | Linux, Python 3.8+, TensorRT 8–11+ | Standard `pip install -r requirements.txt` |
+| Legacy ARM64 / Jetson | JetPack 4.x, Python 3.6, TensorRT 8 (`execute_async_v2`) | `setup.py` automatically skips incompatible C++ extensions; keep the system JetPack `torch`/TensorRT packages |
+| Modern ARM64 / Jetson | JetPack 6+/7+, Python 3.8+, TensorRT 10/11+ (`execute_async_v3`) | `setup.py` builds `cython_nwd`; install NVIDIA's Jetson `torch` wheel rather than PyPI CPU wheels |
 
 ### Step 0 - Environment and power mode (Jetson)
 
@@ -254,7 +254,7 @@ This writes the early-stage, deep-stage and exit-free single-detector ONNX graph
 python tools/build_dual_trt.py --onnx_dir onnx/ --workspace_gb 2
 ```
 
-By default, engines are written to `engines/<tag>/` (auto-detected via `get_engine_tag()`). Use `--workspace_gb 1` on a 4 GB Jetson Nano if the build runs out of memory, or `--fp32` to disable FP16.
+By default, engines are written to `engines/<tag>/` (auto-detected via `get_engine_tag()`). Use `--workspace_gb 1` on memory-constrained edge devices (e.g., 4 GB RAM) if the build runs out of memory, or `--fp32` to disable FP16.
 
 ### Step 3 - Run the experiments
 
@@ -291,8 +291,8 @@ Results are written to `YOLOX_outputs/<experiment>_<tracker>_<mode>_<distance>/`
 
 ### What is measured differently per platform
 
-- **Power/energy** (`aerotrack/utils/energy.py`): Jetson uses `tegrastats` (Nano: `POM_5V_IN`; Orin/Thor: `VDD_IN`); discrete GPUs use `nvidia-smi power.draw`. Numbers from different rails are not directly comparable, so report them separately.
-- **Throttling**: clocks, temperature and throttle flags are logged into `mot_evaluation_metrics.csv` (`Throttling_Detected`, `Throttle_Reasons`). Check the Jetson power supply (5V/4A barrel jack on Nano) before trusting results.
+- **Power/energy** (`aerotrack/utils/energy.py`): Embedded Jetson boards use `tegrastats` (`POM_5V_IN` on legacy JetPack 4, `VDD_IN` on modern JetPack 6+/7+); discrete GPUs use `nvidia-smi power.draw`. Numbers from different rails are not directly comparable, so report them separately.
+- **Throttling**: clocks, temperature and throttle flags are logged into `mot_evaluation_metrics.csv` (`Throttling_Detected`, `Throttle_Reasons`). Verify the edge board's power supply (e.g., barrel jack vs. USB) before trusting results.
 - **Early-exit count** can differ by a few frames between platforms because FP16 kernels differ; report it per platform.
 - The Isaac Sim closed loop (`ros2_ws/isaac_track.py`) needs a live Isaac Sim + ROS 2 session and is not part of the scripted benchmarks above.
 
