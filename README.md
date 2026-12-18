@@ -292,7 +292,7 @@ Results are written to `YOLOX_outputs/<experiment>_<tracker>_<mode>_<distance>/`
 
 - `results/<tag>/benchmarks/repeated_benchmark_summary.json` (`mean ± std` over `N=20` interleaved runs)
 - `results/<tag>/benchmarks/per_run_metrics.csv` (all `N × 6` individual run rows)
-- `results/<tag>/benchmarks/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `val_log.txt` for the median-latency repeat of each configuration, mirroring `jetson_ablation/`)
+- `results/<tag>/benchmarks/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `val_log.txt` for the median-latency repeat of each configuration, mirroring `results/jetson_nano_v1/`)
 - `results/<tag>/dut_full20/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `val_log.txt` plus `dut_full20_summary.json`)
 - `results/<tag>/*.csv` (`pareto_sweep.csv`, `rule_ablation.csv`, `distance_comparison.csv`, `tracker_comparison_table3.csv`, `nwd_c_sensitivity.csv`, `fp_breakdown.csv`, `standalone_coco_ap.csv`, and `revision_analysis_summary.json`).
 
