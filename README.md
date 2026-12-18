@@ -56,6 +56,19 @@ difference is run-to-run variation, not a change to the method.
 
 > **Note:** Profiling executed natively on the high-performance workstation utilizing dual FP16 TensorRT engines[cite: 3, 4, 5, 6]. Algorithmic footprint: 28.24 GFLOPs (full path) vs. 13.46 GFLOPs (P3 early exit)
 
+## Revision Results (N = 20 Interleaved Benchmark, RTX 5050 Laptop)
+
+Measured over `N = 20` interleaved round-robin repeats across all 5,754 UAVSwarm test frames (TensorRT 11.2 FP16, `64.0–68.0 °C` peak GPU temp, `1,943–1,970 MHz` config-mean GPU clock):
+
+| Architecture | Distance | GFLOPs | GPU Lat (ms) | GPU FPS | E2E Lat (ms) | E2E FPS | Power (W) | Energy/Frame (mJ) | 13 High-Exit Seqs GPU (ms) | IDF1 (%) | MOTA (%) |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original Single-Engine | IoU | 28.24 | 5.864 ± 0.188 | 170.53 | 13.137 ± 0.965 | 76.12 | 25.60 ± 1.13 | 335.33 ± 10.88 | 5.685 ± 0.146 | 80.62 | 75.33 |
+| Original Single-Engine | NWD | 28.24 | 5.899 ± 0.326 | 169.52 | 13.716 ± 2.694 | 72.91 | 25.17 ± 2.12 | 339.96 ± 22.70 | 5.763 ± 0.508 | 84.88 | 76.08 |
+| Exit-Disabled Dual-Path | IoU | 36.04 | 6.762 ± 0.195 | 147.88 | 14.138 ± 1.043 | 70.73 | 26.56 ± 1.13 | 374.36 ± 12.68 | 6.583 ± 0.170 | 80.62 | 75.33 |
+| Exit-Disabled Dual-Path | NWD | 36.04 | 6.737 ± 0.195 | 148.44 | 14.159 ± 1.060 | 70.63 | 26.54 ± 1.16 | 374.60 ± 12.60 | 6.543 ± 0.184 | 84.88 | 76.08 |
+| AeroTrack (Early-Exit) | IoU | 29.09 | 5.870 ± 0.245 | 170.36 | 13.160 ± 1.102 | 75.99 | 24.93 ± 1.21 | 326.80 ± 12.72 | 4.859 ± 0.245 | 80.84 | 75.80 |
+| **AeroTrack (Early-Exit)** | **NWD** | **29.09** | **5.842 ± 0.250** | **171.19** | **13.121 ± 1.092** | **76.21** | **24.97 ± 1.19** | **326.36 ± 13.08** | **4.827 ± 0.243** | **85.05** | **76.51** |
+
 ---
 
 ## Repository Layout
