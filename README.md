@@ -69,6 +69,23 @@ Measured over `N = 20` interleaved round-robin repeats across all 5,754 UAVSwarm
 | AeroTrack (Early-Exit) | IoU | 29.09 | 5.870 ± 0.245 | 170.36 | 13.160 ± 1.102 | 75.99 | 24.93 ± 1.21 | 326.80 ± 12.72 | 4.859 ± 0.245 | 80.84 | 75.80 |
 | **AeroTrack (Early-Exit)** | **NWD** | **29.09** | **5.842 ± 0.250** | **171.19** | **13.121 ± 1.092** | **76.21** | **24.97 ± 1.19** | **326.36 ± 13.08** | **4.827 ± 0.243** | **85.05** | **76.51** |
 
+### Association Metric & TrackEval Comparison (UAVSwarm, `TrackEval`)
+
+| Detection Source | Association | IDF1 (%) | MOTA (%) | HOTA (%) | DetA (%) | AssA (%) | IDS | FP | FN |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full-path (Exit disabled) | IoU (`thresh=0.80`) | 80.62 | 75.33 | 61.86 | 56.91 | 68.72 | 74 | 939 | 8,348 |
+| Full-path (Exit disabled) | IoU (`thresh=0.97`) | 84.36 | 75.96 | 63.80 | 57.23 | 72.57 | 27 | 972 | 8,125 |
+| Full-path (Exit disabled) | GIoU (`thresh=0.97`) | 83.40 | 74.73 | 63.12 | 56.71 | 71.79 | 40 | 1,256 | 8,294 |
+| Full-path (Exit disabled) | DIoU (`thresh=0.97`) | 80.03 | 71.50 | 61.40 | 55.12 | 70.06 | 72 | 1,682 | 9,062 |
+| Full-path (Exit disabled) | C-BIoU (`b=0.5/0.7, thresh=0.97`) | 85.47 | 76.19 | 64.37 | 57.44 | 73.58 | 18 | 1,037 | 7,980 |
+| Full-path (Exit disabled) | NWD (`C=12.8, thresh=0.97`) | 84.88 | 76.08 | 64.09 | 57.38 | 73.05 | 21 | 1,030 | 8,027 |
+| Early-exit (AeroTrack) | IoU (`thresh=0.80`) | 80.84 | 75.80 | 61.68 | 57.58 | 67.28 | 96 | 1,223 | 7,864 |
+| Early-exit (AeroTrack) | IoU (`thresh=0.97`) | 83.76 | 76.27 | 63.18 | 57.84 | 70.17 | 48 | 1,292 | 7,663 |
+| Early-exit (AeroTrack) | GIoU (`thresh=0.97`) | 83.13 | 74.98 | 62.60 | 57.31 | 69.63 | 55 | 1,615 | 7,826 |
+| Early-exit (AeroTrack) | DIoU (`thresh=0.97`) | 79.45 | 70.97 | 60.62 | 55.32 | 67.80 | 86 | 2,150 | 8,781 |
+| Early-exit (AeroTrack) | C-BIoU (`b=0.5/0.7, thresh=0.97`) | 85.46 | 76.60 | 64.08 | 58.10 | 71.84 | 40 | 1,375 | 7,464 |
+| **Early-exit (AeroTrack)** | **NWD (`C=12.8, thresh=0.97`)** | **85.05** | **76.51** | **63.94** | **58.07** | **71.58** | **35** | **1,386** | **7,493** |
+
 ---
 
 ## Repository Layout
