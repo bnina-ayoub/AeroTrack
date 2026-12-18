@@ -261,8 +261,9 @@ By default, engines are written to `engines/<tag>/` (auto-detected via `get_engi
 All benchmark and analysis scripts auto-detect `engines/<tag>/` and write outputs to `results/<tag>/`, so no platform-specific paths need to be edited:
 
 ```bash
-# 5-repeat latency / E2E / power / energy / throttling table (Table V: Original 28.24G vs Exit-Disabled 36.04G vs AeroTrack)
-python tools/benchmark_repeated.py --repeats 5
+# 20-repeat interleaved latency / E2E / power / energy / throttling table (Table V: Original 28.24G vs Exit-Disabled 36.04G vs AeroTrack)
+# Add --resume to continue an interrupted edge-board run from completed repeats in results/<tag>/benchmarks/
+python tools/benchmark_repeated.py --repeats 20 --order interleaved
 
 # Threshold sweep, rule ablation, C-BIoU/GIoU/DIoU, SORT/OC-SORT, exit-head AP & FP breakdown
 python tools/run_revision_analysis.py
@@ -287,11 +288,17 @@ python tools/track.py -f exps/aerotrack_proposed.py -d 1 -b 1 --fp16 --fuse --tr
   --early_exit --distance nwd --compute_hota --monitor_energy -expn aerotrack_nwd
 ```
 
-Results are written to `YOLOX_outputs/<experiment>_<tracker>_<mode>_<distance>/` (`mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `early_exit_stats.csv`) and the platform summaries to `results/<tag>/` (`benchmarks/repeated_benchmark_summary.json`, `revision_analysis_summary.json`, `dut_full20/dut_full20_summary.json`).
+Results are written to `YOLOX_outputs/<experiment>_<tracker>_<mode>_<distance>/` (`mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `early_exit_stats.csv`) and compact reproducible summaries/CSVs to `results/<tag>/`:
+
+- `results/<tag>/benchmarks/repeated_benchmark_summary.json` (`mean ± std` over `N=20` interleaved runs)
+- `results/<tag>/benchmarks/per_run_metrics.csv` (all `N × 6` individual run rows)
+- `results/<tag>/benchmarks/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `val_log.txt` for the median-latency repeat of each configuration, mirroring `jetson_ablation/`)
+- `results/<tag>/dut_full20/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `val_log.txt` plus `dut_full20_summary.json`)
+- `results/<tag>/*.csv` (`pareto_sweep.csv`, `rule_ablation.csv`, `distance_comparison.csv`, `tracker_comparison_table3.csv`, `nwd_c_sensitivity.csv`, `fp_breakdown.csv`, `standalone_coco_ap.csv`, and `revision_analysis_summary.json`).
 
 ### What is measured differently per platform
 
-- **Power/energy** (`aerotrack/utils/energy.py`): Embedded Jetson boards use `tegrastats` (`POM_5V_IN` on legacy JetPack 4, `VDD_IN` on modern JetPack 6+/7+); discrete GPUs use `nvidia-smi power.draw`. Numbers from different rails are not directly comparable, so report them separately.
+- **Power/energy** (`aerotrack/utils/energy.py`): Embedded ARM64 boards use `tegrastats` (`POM_5V_IN` on legacy JetPack 4, `VDD_IN` / `VIN_SYS_5V0` / `VDD_TOTAL` / `VDD_GPU_SOC` on modern JetPack 6+/7+ SoCs such as Orin/Thor); discrete GPUs use `nvidia-smi power.draw`. Numbers from different rails are not directly comparable, so report them separately.
 - **Throttling**: clocks, temperature and throttle flags are logged into `mot_evaluation_metrics.csv` (`Throttling_Detected`, `Throttle_Reasons`). Verify the edge board's power supply (e.g., barrel jack vs. USB) before trusting results.
 - **Early-exit count** can differ by a few frames between platforms because FP16 kernels differ; report it per platform.
 - The Isaac Sim closed loop (`ros2_ws/isaac_track.py`) needs a live Isaac Sim + ROS 2 session and is not part of the scripted benchmarks above.

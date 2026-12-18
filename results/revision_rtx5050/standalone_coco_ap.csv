@@ -1,0 +1,6 @@
+setting,AP50_95,AP50,AP75,AR100
+full_detector_all_frames,43.43,89.37,36.8,50.14
+exit_head_only_all_frames,35.72,80.83,26.2,45.8
+adaptive_aerotrack_all_frames,42.21,87.77,35.21,49.67
+full_detector_on_exited_subset,44.57,90.7,38.77,51.49
+exit_head_on_exited_subset,41.55,87.86,35.56,49.38

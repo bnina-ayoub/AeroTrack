@@ -5,6 +5,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import numpy as np
@@ -90,7 +91,14 @@ def main():
         print("\n>>> Running {}...".format(name))
         subprocess.run(cmd, cwd=ROOT, check=True)
         matched = sorted([d for d in os.listdir(args.out_dir) if d.startswith(name + "_")])
-        row = read_overall(os.path.join(args.out_dir, matched[-1], "mot_evaluation_metrics.csv"))
+        run_dir = os.path.join(args.out_dir, matched[-1])
+        row = read_overall(os.path.join(run_dir, "mot_evaluation_metrics.csv"))
+        bundle_dir = os.path.join(args.out_dir, "ablation_csvs", name)
+        os.makedirs(bundle_dir, exist_ok=True)
+        for fname in ("early_exit_stats.csv", "mot_evaluation_metrics.csv", "val_log.txt"):
+            src = os.path.join(run_dir, fname)
+            if os.path.isfile(src):
+                shutil.copy2(src, os.path.join(bundle_dir, fname))
         gflops = 28.24 if "original_single" in name else (
             36.04 if "exit_disabled" in name else float(row.get("Effective_GFLOPs", 0.0) or 0.0)
         )

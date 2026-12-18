@@ -307,8 +307,18 @@ class EnergyMonitor(object):
                     pass
 
     def _parse_tegrastats_power(self, line: str) -> Optional[float]:
-        # Covers Jetson Thor/Orin (VDD_IN, VDD_GPU_SOC), Jetson Nano (POM_5V_IN), Xavier (VDD_CPU_GPU_CV)
-        preferred_tokens = ("VDD_IN", "POM_5V_IN", "VDD_GPU_SOC", "VDD_CPU_GPU_CV", "VDD_SOC")
+        # Covers Jetson Thor/Orin (VDD_IN, VIN_SYS_5V0, VDD_TOTAL, VDD_GPU_SOC, VDD_GPU), Jetson Nano (POM_5V_IN), Xavier (VDD_CPU_GPU_CV)
+        preferred_tokens = (
+            "VDD_IN",
+            "VIN_SYS_5V0",
+            "VDD_TOTAL",
+            "POM_5V_IN",
+            "VDD_GPU_SOC",
+            "VDD_GPU",
+            "VDD_CPU_GPU_CV",
+            "VDD_CPU_CV",
+            "VDD_SOC",
+        )
         for token in preferred_tokens:
             match = re.search(r"{}\s+([0-9]+(?:\.[0-9]+)?)".format(token), line)
             if match is not None:
@@ -321,8 +331,8 @@ class EnergyMonitor(object):
         clk_match = re.search(r"GR3D_FREQ\s+[0-9]+%@\[?([0-9]+)", line)
         if clk_match:
             self._gpu_clocks_mhz.append(float(clk_match.group(1)))
-        # GPU@52.5C or tj@58C
-        temp_match = re.search(r"(?:GPU|gpu|tj)@([0-9]+(?:\.[0-9]+)?)C", line)
+        # GPU@52.5C, tj@58C, or Tdiode@45C
+        temp_match = re.search(r"(?:GPU|gpu|tj|Tdiode)@([0-9]+(?:\.[0-9]+)?)C", line)
         if temp_match:
             temp_c = float(temp_match.group(1))
             self._gpu_temps_c.append(temp_c)

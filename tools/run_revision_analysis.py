@@ -12,6 +12,7 @@ Runs deterministic analyses directly from compiled TensorRT engines and datasets
 import argparse
 from collections import OrderedDict, defaultdict
 import contextlib
+import csv
 import io
 import json
 import os
@@ -459,6 +460,102 @@ def analyze_fp_breakdown(records, track_results_dir):
     }
 
 
+def plot_pareto_curve(pareto_results, out_path):
+    """Plot Early-Exit Accuracy vs. Compute Trade-Off with a non-overlapping outside legend."""
+    fig, ax1 = plt.subplots(figsize=(6.6, 4.25), dpi=300)
+    gflops_pts = [p["GFLOPs"] for p in pareto_results]
+    idf1_pts = [p["IDF1"] for p in pareto_results]
+    hota_pts = [p["HOTA"] for p in pareto_results]
+    mota_pts = [p["MOTA"] for p in pareto_results]
+    ax1.plot(gflops_pts, idf1_pts, "o-", label="IDF1 (%)", color="#1f77b4", linewidth=2, markersize=6)
+    ax1.plot(gflops_pts, mota_pts, "s--", label="MOTA (%)", color="#ff7f0e", linewidth=2, markersize=6)
+    ax1.plot(gflops_pts, hota_pts, "^-.", label="HOTA (%)", color="#2ca02c", linewidth=2, markersize=6)
+    ax1.axvline(28.24, color="#d62728", linestyle=":", linewidth=1.6, label="Original detector (28.24 GFLOPs)")
+    default_idx = next(
+        (i for i, p in enumerate(pareto_results) if "Default" in p.get("config", "")),
+        min(3, len(pareto_results) - 1),
+    )
+    ax1.scatter(
+        [gflops_pts[default_idx]],
+        [idf1_pts[default_idx]],
+        s=115,
+        facecolors="none",
+        edgecolors="black",
+        linewidths=1.8,
+        zorder=5,
+        label="Selected operating point",
+    )
+    ax1.set_xlabel("Average Compute (GFLOPs / frame)", fontsize=11, fontweight="bold")
+    ax1.set_ylabel("Tracking Accuracy (%)", fontsize=11, fontweight="bold")
+    ax1.set_title("Early-Exit Accuracy vs. Compute Trade-Off (UAVSwarm, NWD)", fontsize=11.5, fontweight="bold")
+    ax1.grid(True, linestyle=":", alpha=0.6)
+    ax1.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+        ncol=3,
+        frameon=False,
+        fontsize=8.5,
+        columnspacing=1.1,
+        handletextpad=0.5,
+    )
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def _write_csv_rows(path, rows):
+    if not rows:
+        return
+    fieldnames = []
+    for row in rows:
+        for k in row.keys():
+            if k not in fieldnames:
+                fieldnames.append(k)
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def export_analysis_csvs(report, out_dir):
+    """Export clean tabular CSV files mirroring jetson_ablation style from revision_analysis_summary."""
+    os.makedirs(out_dir, exist_ok=True)
+    if "pareto_sweep" in report:
+        _write_csv_rows(os.path.join(out_dir, "pareto_sweep.csv"), report["pareto_sweep"])
+    if "rule_clause_ablation" in report:
+        _write_csv_rows(os.path.join(out_dir, "rule_ablation.csv"), report["rule_clause_ablation"])
+    if "association_ablation" in report:
+        rows = []
+        for r in report["association_ablation"]:
+            row = dict(r)
+            row.setdefault("detection_source", r.get("detector_mode", ""))
+            rows.append(row)
+        _write_csv_rows(os.path.join(out_dir, "distance_comparison.csv"), rows)
+    if "controlled_trackers_table3" in report:
+        rows = []
+        for r in report["controlled_trackers_table3"]:
+            row = dict(r)
+            row.setdefault("detection_source", r.get("detector_mode", ""))
+            rows.append(row)
+        _write_csv_rows(os.path.join(out_dir, "tracker_comparison_table3.csv"), rows)
+    if "nwd_c_sensitivity" in report and "rows" in report["nwd_c_sensitivity"]:
+        _write_csv_rows(os.path.join(out_dir, "nwd_c_sensitivity.csv"), report["nwd_c_sensitivity"]["rows"])
+    if "fp_breakdown" in report:
+        rows = []
+        for tag, vals in report["fp_breakdown"].items():
+            row = {"config": tag}
+            row.update(vals)
+            rows.append(row)
+        _write_csv_rows(os.path.join(out_dir, "fp_breakdown.csv"), rows)
+    if "standalone_coco_ap" in report:
+        rows = []
+        for setting, vals in report["standalone_coco_ap"].items():
+            row = {"setting": setting}
+            row.update(vals)
+            rows.append(row)
+        _write_csv_rows(os.path.join(out_dir, "standalone_coco_ap.csv"), rows)
+
+
 def main():
     from aerotrack.utils.platform import get_engine_tag
 
@@ -469,7 +566,16 @@ def main():
     parser.add_argument("--trt_early", default=None)
     parser.add_argument("--trt_deep", default=None)
     parser.add_argument("--out_dir", default=os.path.join("results", tag))
+    parser.add_argument("--replot_only", action="store_true", help="Regenerate Pareto plot and export CSVs from existing revision_analysis_summary.json")
     args = parser.parse_args()
+    out_json = os.path.join(args.out_dir, "revision_analysis_summary.json")
+    if args.replot_only:
+        with open(out_json, "r") as f:
+            report = json.load(f)
+        plot_pareto_curve(report["pareto_sweep"], os.path.join(args.out_dir, "fig_pareto_accuracy_compute.png"))
+        export_analysis_csvs(report, args.out_dir)
+        print("Replotted Pareto curve and exported analysis CSVs in:", args.out_dir)
+        return
     if args.trt_early is None:
         args.trt_early = os.path.join(args.trt_dir, "early_stage_fp16.trt")
     if args.trt_deep is None:
@@ -709,25 +815,7 @@ def main():
     # GENERATE PLOTS (Pareto curve & Updated Fig. 2 Stacked Exit Reasons)
     # ------------------------------------------------------------------
     # 1. Pareto Curve
-    fig, ax1 = plt.subplots(figsize=(6.4, 3.8), dpi=300)
-    gflops_pts = [p["GFLOPs"] for p in pareto_results]
-    idf1_pts = [p["IDF1"] for p in pareto_results]
-    hota_pts = [p["HOTA"] for p in pareto_results]
-    mota_pts = [p["MOTA"] for p in pareto_results]
-    ax1.plot(gflops_pts, idf1_pts, "o-", label="IDF1 (%)", color="#1f77b4", linewidth=2, markersize=6)
-    ax1.plot(gflops_pts, mota_pts, "s--", label="MOTA (%)", color="#ff7f0e", linewidth=2, markersize=6)
-    ax1.plot(gflops_pts, hota_pts, "^-.", label="HOTA (%)", color="#2ca02c", linewidth=2, markersize=6)
-    ax1.axvline(28.24, color="#d62728", linestyle=":", linewidth=1.6, label="Original detector (28.24 GFLOPs)")
-    # Highlight default AeroTrack operating point (index 3)
-    ax1.scatter([gflops_pts[3]], [idf1_pts[3]], s=110, facecolors="none", edgecolors="black", linewidths=1.8, zorder=5, label="Selected operating point")
-    ax1.set_xlabel("Average Compute (GFLOPs / frame)", fontsize=11, fontweight="bold")
-    ax1.set_ylabel("Tracking Accuracy (%)", fontsize=11, fontweight="bold")
-    ax1.set_title("Early-Exit Accuracy vs. Compute Trade-Off (UAVSwarm, NWD)", fontsize=11.5, fontweight="bold")
-    ax1.grid(True, linestyle=":", alpha=0.6)
-    ax1.legend(loc="center right", bbox_to_anchor=(0.98, 0.44), fontsize=8.5, framealpha=0.95)
-    plt.tight_layout()
-    plt.savefig(os.path.join(args.out_dir, "fig_pareto_accuracy_compute.png"), dpi=300)
-    plt.close()
+    plot_pareto_curve(pareto_results, os.path.join(args.out_dir, "fig_pareto_accuracy_compute.png"))
 
     # 2. Stacked Per-Sequence Exit Reasons (Updated Fig. 2)
     seqs_sorted = sorted(seq_reasons.keys())
@@ -759,7 +847,8 @@ def main():
     out_json = os.path.join(args.out_dir, "revision_analysis_summary.json")
     with open(out_json, "w") as f:
         json.dump(report, f, indent=2)
-    print("\nSaved complete analysis report to:", out_json)
+    export_analysis_csvs(report, args.out_dir)
+    print("\nSaved complete analysis report and CSVs to:", args.out_dir)
 
 
 if __name__ == "__main__":
