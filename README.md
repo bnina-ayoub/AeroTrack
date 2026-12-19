@@ -267,7 +267,11 @@ sudo nvpmodel -q            # note the mode (e.g. MAXN)
 sudo jetson_clocks
 ```
 
-Datasets and weights are not in git. Place them as in "Dataset Format" and put `baseline_model.pth` and `early_exit_head_dark3.pth` in `weights/`.
+The dataset is not included in git. The TensorRT conversion checkpoints
+`weights/baseline_model.pth` and `weights/early_exit_head_dark3.pth` are included
+with Git LFS; install Git LFS and run `git lfs pull` after cloning to download
+them. Other training checkpoints are not included. Place the dataset as in
+"Dataset Format".
 
 ### Step 1 - Export ONNX (once, any machine; or on the target)
 
