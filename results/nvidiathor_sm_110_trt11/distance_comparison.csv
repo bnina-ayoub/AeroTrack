@@ -1,0 +1,13 @@
+exit_rate_%,GFLOPs,IDF1,MOTA,Recall,IDS,FP,FN,MT,ML,HOTA,DetA,AssA,LocA,detector_mode,association,detection_source
+0.0,36.04,80.73,75.47,78.11,75,930,8305,191,77,61.9,56.98,68.74,79.1,Full-path detections (Exit disabled),IoU (thresh=0.80),Full-path detections (Exit disabled)
+0.0,36.04,84.08,76.07,78.69,30,964,8086,193,76,63.64,57.29,72.16,79.02,Full-path detections (Exit disabled),IoU (thresh=0.97),Full-path detections (Exit disabled)
+0.0,36.04,83.77,75.37,78.59,38,1185,8123,193,75,63.38,57.03,71.98,78.87,Full-path detections (Exit disabled),GIoU (thresh=0.97),Full-path detections (Exit disabled)
+0.0,36.04,79.25,70.99,75.87,91,1762,9155,172,80,61.05,54.93,69.54,78.67,Full-path detections (Exit disabled),DIoU (thresh=0.97),Full-path detections (Exit disabled)
+0.0,36.04,85.56,76.34,79.09,18,1024,7935,195,74,64.38,57.5,73.55,78.95,Full-path detections (Exit disabled),"C-BIoU (b=0.5/0.7, thresh=0.97)",Full-path detections (Exit disabled)
+0.0,36.04,84.97,76.22,78.96,21,1019,7983,194,75,64.11,57.44,73.02,78.96,Full-path detections (Exit disabled),"NWD (C=12.8, thresh=0.97)",Full-path detections (Exit disabled)
+30.59,29.13,80.98,75.7,79.16,103,1210,7908,190,68,61.63,57.48,67.27,79.09,Early-exit detections (AeroTrack),IoU (thresh=0.80),Early-exit detections (AeroTrack)
+30.59,29.13,83.53,76.18,79.66,56,1264,7719,193,67,62.93,57.76,69.72,79.01,Early-exit detections (AeroTrack),IoU (thresh=0.97),Early-exit detections (AeroTrack)
+30.59,29.13,83.39,75.27,79.48,54,1545,7787,192,68,62.7,57.39,69.72,78.85,Early-exit detections (AeroTrack),GIoU (thresh=0.97),Early-exit detections (AeroTrack)
+30.59,29.13,78.6,70.42,76.51,106,2205,8915,170,73,60.25,55.08,67.26,78.68,Early-exit detections (AeroTrack),DIoU (thresh=0.97),Early-exit detections (AeroTrack)
+30.59,29.13,85.76,76.55,80.2,37,1348,7512,195,65,64.16,58.06,72.05,78.94,Early-exit detections (AeroTrack),"C-BIoU (b=0.5/0.7, thresh=0.97)",Early-exit detections (AeroTrack)
+30.59,29.13,85.14,76.47,80.11,32,1349,7548,194,66,63.88,58.03,71.49,78.95,Early-exit detections (AeroTrack),"NWD (C=12.8, thresh=0.97)",Early-exit detections (AeroTrack)
