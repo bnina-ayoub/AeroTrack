@@ -1,0 +1,54 @@
+2026-12-23 11:55:58.450 -06:00 | INFO     | __main__:main:351 - Platform Info: {'os': 'Linux', 'arch': 'aarch64', 'python': '3.6.9', 'jetson_model': 'NVIDIA Jetson Nano Developer Kit', 'gpu_name': 'NVIDIA Tegra X1', 'cuda_cc': 'sm_53', 'torch': '1.10.0', 'tensorrt': '8.2.1.8'}
+2026-12-23 11:55:58.452 -06:00 | INFO     | __main__:main:352 - Args: Namespace(batch_size=1, cbiou_b=0.3, cbiou_b2=0.5, ckpt=None, compute_hota=True, conf=0.01, devices=1, dist_backend='gloo', dist_url=None, distance='nwd', early_exit=False, exit_mode=None, exp_file='exps/dut_anti_uav.py', experiment_name='dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd', fp16=True, fuse=True, local_rank=0, machine_rank=0, match_thresh=0.97, min_box_area=50, monitor_energy=False, mot20=False, name=None, nms=0.69, num_machines=1, nwd_c=12.8, opts=['output_dir', 'results/nvidiategrax1_sm_53_trt8/dut_full20', 'data_num_workers', '0'], reid_weights='weights/pretrained/ckpt.t7', save_vis=False, seed=None, speed=False, strict_empty_exit=True, test=False, torchscript=False, track_buffer=30, track_thresh=0.6, tracker='bytetrack', trt=True, trt_deep='engines/nvidiategrax1_sm_53_trt8/deep_stage_fp16.trt', trt_early='engines/nvidiategrax1_sm_53_trt8/early_stage_fp16.trt', trt_mode='dual', trt_single='engines/nvidiategrax1_sm_53_trt8/baseline_single_fp16.trt', tsize=640, vis_fps=30, vis_output=None, vis_video=False, warmup_frames=20)
+2026-12-23 11:56:03.407 -06:00 | INFO     | __main__:main:364 - Model Summary: Params: 10.09M, FLOPs: 14.12G
+2026-12-23 11:56:04.192 -06:00 | INFO     | aerotrack.data.datasets.mot:__init__:41 - DEBUG: Chemin complet du fichier JSON chargé : dataset/DUT Anti-UAV/annotations/test.json
+2026-12-23 11:56:04.193 -06:00 | INFO     | aerotrack.data.datasets.mot:__init__:42 - DEBUG: Le fichier existe ? True
+2026-12-23 11:56:04.195 -06:00 | INFO     | aerotrack.data.datasets.mot:__init__:43 - DEBUG: Taille du fichier : 7340044 octets
+2026-12-23 11:56:04.195 -06:00 | INFO     | aerotrack.data.datasets.mot:__init__:45 - loading annotations into memory...
+2026-12-23 11:56:04.640 -06:00 | INFO     | aerotrack.data.datasets.mot:__init__:45 - Done (t=0.44s)
+2026-12-23 11:56:04.641 -06:00 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-12-23 11:56:04.945 -06:00 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-12-23 11:56:19.159 -06:00 | INFO     | __main__:main:394 - Loading Dual-Engine TensorRT Pipeline (engines/nvidiategrax1_sm_53_trt8/early_stage_fp16.trt, engines/nvidiategrax1_sm_53_trt8/deep_stage_fp16.trt)...
+2026-12-23 13:35:16.858 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video01.txt
+2026-12-23 13:35:16.928 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video02.txt
+2026-12-23 13:35:16.933 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video03.txt
+2026-12-23 13:35:16.937 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video04.txt
+2026-12-23 13:35:16.950 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video05.txt
+2026-12-23 13:35:16.967 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video06.txt
+2026-12-23 13:35:16.973 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video07.txt
+2026-12-23 13:35:16.974 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video08.txt
+2026-12-23 13:35:17.027 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video09.txt
+2026-12-23 13:35:17.085 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video10.txt
+2026-12-23 13:35:17.120 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video11.txt
+2026-12-23 13:35:17.128 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video12.txt
+2026-12-23 13:35:17.166 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video13.txt
+2026-12-23 13:35:17.168 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video14.txt
+2026-12-23 13:35:17.169 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video15.txt
+2026-12-23 13:35:17.192 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video16.txt
+2026-12-23 13:35:17.206 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video17.txt
+2026-12-23 13:35:17.208 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video18.txt
+2026-12-23 13:35:17.261 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video19.txt
+2026-12-23 13:35:17.306 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/grabo/AeroTrack/results/nvidiategrax1_sm_53_trt8/dut_full20/dut20_exit_disabled_nwd_bytetrack_exit_disabled_nwd/track_results/video20.txt
+2026-12-23 13:35:24.799 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - Loading and preparing results...
+2026-12-23 13:35:26.406 -06:00 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - DONE (t=1.61s)
+2026-12-23 13:35:26.407 -06:00 | INFO     | pycocotools.coco:loadRes:366 - creating index...
+2026-12-23 13:35:27.244 -06:00 | INFO     | pycocotools.coco:loadRes:366 - index created!
+2026-12-23 13:35:45.319 -06:00 | INFO     | __main__:main:495 - 
+Average forward time: 173.62 ms, Average track time: 1.99 ms, Average inference time: 175.61 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.052
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.187
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.011
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.241
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.050
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.047
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.111
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.119
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.119
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.242
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.118
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.095
+
+2026-12-23 13:35:45.631 -06:00 | INFO     | __main__:main:549 - Early exits 0/24804 (0.00%) | Effective GFLOPs: 36.04 | Reduction vs Full: 0.00%
+2026-12-23 13:35:48.245 -06:00 | INFO     | __main__:compare_dataframes:135 - Comparing groundtruth and test dataframes.
+2026-12-23 13:37:01.694 -06:00 | INFO     | __main__:main:591 - TrackEval | HOTA: 28.07% | DetA: 28.33% | AssA: 28.01% | LocA: 71.64%
+2026-12-23 13:37:01.887 -06:00 | INFO     | __main__:main:657 - Done | GPU Latency: 175.22 ms (5.7 FPS) | E2E Latency: 237.04 ms (4.2 FPS) | AP50: 18.74% | AP50:95: 5.16%
