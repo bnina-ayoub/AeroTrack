@@ -38,4 +38,4 @@ other runs/
 results/*/benchmarks/bench_*/
 results/*/dut_full20/dut20_*/
 results/*/deepsort/
-results/*/tracks_*/
+results/*/tracks_*/results/**/procs_*.txt
