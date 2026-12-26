@@ -310,6 +310,7 @@ class EnergyMonitor(object):
         # Covers Jetson Thor/Orin (VDD_IN, VIN_SYS_5V0, VDD_TOTAL, VDD_GPU_SOC, VDD_GPU), Jetson Nano (POM_5V_IN), Xavier (VDD_CPU_GPU_CV)
         preferred_tokens = (
             "VDD_IN",
+            "VIN",
             "VIN_SYS_5V0",
             "VDD_TOTAL",
             "POM_5V_IN",
@@ -328,7 +329,7 @@ class EnergyMonitor(object):
 
     def _parse_tegrastats_telemetry(self, line: str) -> None:
         # GR3D_FREQ 99%@921 or GR3D_FREQ 99%@[921]
-        clk_match = re.search(r"GR3D_FREQ\s+[0-9]+%@\[?([0-9]+)", line)
+        clk_match = re.search(r"GR3D_FREQ\s+(?:[0-9]+%)?@\[?([0-9]+)", line)
         if clk_match:
             self._gpu_clocks_mhz.append(float(clk_match.group(1)))
         # GPU@52.5C, tj@58C, or Tdiode@45C
