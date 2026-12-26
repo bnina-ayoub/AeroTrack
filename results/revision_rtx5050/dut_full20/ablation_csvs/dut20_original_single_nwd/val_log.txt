@@ -52,3 +52,57 @@ Average forward time: 1797414248462.20 ms, Average track time: 0.26 ms, Average 
 2026-12-16 15:35:07.658 | INFO     | __main__:compare_dataframes:135 - Comparing groundtruth and test dataframes.
 2026-12-16 15:35:12.447 | INFO     | __main__:main:579 - TrackEval | HOTA: 28.07% | DetA: 28.34% | AssA: 28.01% | LocA: 71.65%
 2026-12-16 15:35:12.467 | INFO     | __main__:main:645 - Done | GPU Latency: 1797414258095.92 ms (0.0 FPS) | E2E Latency: 1797414258103.92 ms (0.0 FPS) | AP50: 18.75% | AP50:95: 5.16%
+2026-12-26 14:48:43.302 | INFO     | __main__:main:351 - Platform Info: {'os': 'Linux', 'arch': 'x86_64', 'python': '3.12.16', 'jetson_model': 'none', 'gpu_name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'cuda_cc': 'sm_120', 'torch': '2.13.0+cu130', 'tensorrt': '11.2.1.2'}
+2026-12-26 14:48:43.303 | INFO     | __main__:main:352 - Args: Namespace(experiment_name='dut20_original_single_nwd_bytetrack_original_single_nwd', name=None, dist_backend='nccl', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/dut_anti_uav.py', fp16=True, fuse=True, trt=True, trt_mode='single_baseline', trt_early='/home/bninaos/UAV-Tracking-Project/AeroTrack/engines/rtx5050_trt11/early_stage_fp16.trt', trt_deep='/home/bninaos/UAV-Tracking-Project/AeroTrack/engines/rtx5050_trt11/deep_stage_fp16.trt', trt_single='/home/bninaos/UAV-Tracking-Project/AeroTrack/engines/rtx5050_trt11/baseline_single_fp16.trt', exit_mode=None, strict_empty_exit=True, torchscript=False, test=False, speed=False, opts=['output_dir', '/home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20', 'data_num_workers', '0'], ckpt=None, conf=0.01, nms=0.69, tsize=640, seed=None, warmup_frames=20, track_thresh=0.6, track_buffer=30, match_thresh=0.97, min_box_area=50, mot20=False, distance='nwd', nwd_c=12.8, cbiou_b=0.3, cbiou_b2=0.5, tracker='bytetrack', reid_weights='weights/pretrained/ckpt.t7', save_vis=False, vis_output=None, vis_video=False, vis_fps=30, early_exit=False, monitor_energy=False, compute_hota=True)
+2026-12-26 14:48:44.358 | INFO     | __main__:main:364 - Model Summary: Params: 10.09M, FLOPs: 14.12G
+2026-12-26 14:48:44.478 | INFO     | aerotrack.data.datasets.mot:__init__:41 - DEBUG: Chemin complet du fichier JSON chargé : dataset/DUT Anti-UAV/annotations/test.json
+2026-12-26 14:48:44.478 | INFO     | aerotrack.data.datasets.mot:__init__:42 - DEBUG: Le fichier existe ? True
+2026-12-26 14:48:44.478 | INFO     | aerotrack.data.datasets.mot:__init__:43 - DEBUG: Taille du fichier : 7340044 octets
+2026-12-26 14:48:44.478 | INFO     | aerotrack.data.datasets.mot:__init__:45 - loading annotations into memory...
+2026-12-26 14:48:44.567 | INFO     | aerotrack.data.datasets.mot:__init__:45 - Done (t=0.09s)
+2026-12-26 14:48:44.568 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-12-26 14:48:44.583 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-12-26 14:48:44.804 | INFO     | __main__:main:391 - Loading Original Single-Engine TensorRT Baseline (/home/bninaos/UAV-Tracking-Project/AeroTrack/engines/rtx5050_trt11/baseline_single_fp16.trt)...
+2026-12-26 14:57:01.194 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video01.txt
+2026-12-26 14:57:01.198 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video02.txt
+2026-12-26 14:57:01.199 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video03.txt
+2026-12-26 14:57:01.199 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video04.txt
+2026-12-26 14:57:01.201 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video05.txt
+2026-12-26 14:57:01.203 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video06.txt
+2026-12-26 14:57:01.204 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video07.txt
+2026-12-26 14:57:01.204 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video08.txt
+2026-12-26 14:57:01.208 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video09.txt
+2026-12-26 14:57:01.213 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video10.txt
+2026-12-26 14:57:01.217 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video11.txt
+2026-12-26 14:57:01.218 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video12.txt
+2026-12-26 14:57:01.222 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video13.txt
+2026-12-26 14:57:01.222 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video14.txt
+2026-12-26 14:57:01.222 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video15.txt
+2026-12-26 14:57:01.224 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video16.txt
+2026-12-26 14:57:01.225 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video17.txt
+2026-12-26 14:57:01.225 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video18.txt
+2026-12-26 14:57:01.229 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video19.txt
+2026-12-26 14:57:01.233 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_original_single_nwd_bytetrack_original_single_nwd/track_results/video20.txt
+2026-12-26 14:57:01.658 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - Loading and preparing results...
+2026-12-26 14:57:01.795 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - DONE (t=0.14s)
+2026-12-26 14:57:01.795 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-26 14:57:01.989 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-26 14:57:02.735 | INFO     | __main__:main:495 - 
+Average forward time: 5.69 ms, Average track time: 0.43 ms, Average inference time: 6.12 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.052
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.187
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.010
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.241
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.050
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.047
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.111
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.119
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.119
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.242
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.118
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.095
+
+2026-12-26 14:57:02.764 | INFO     | __main__:main:538 - Original Single-Engine Baseline | Effective GFLOPs: 28.24 (0% overhead vs itself)
+2026-12-26 14:57:02.947 | INFO     | __main__:compare_dataframes:135 - Comparing groundtruth and test dataframes.
+2026-12-26 14:57:07.449 | INFO     | __main__:main:589 - TrackEval | HOTA: 28.07% | DetA: 28.34% | AssA: 28.01% | LocA: 71.65%
+2026-12-26 14:57:07.468 | INFO     | __main__:main:655 - Done | GPU Latency: 6.11 ms (163.7 FPS) | E2E Latency: 19.75 ms (50.6 FPS) | AP50: 18.75% | AP50:95: 5.16%

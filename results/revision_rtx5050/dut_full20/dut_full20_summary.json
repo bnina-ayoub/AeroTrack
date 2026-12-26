@@ -8,8 +8,8 @@
     "dut20_original_single_nwd": {
       "exit_rate_%": 0.0,
       "GFLOPs": 28.24,
-      "GPU_Latency_ms": 1797414258095.922,
-      "E2E_Latency_ms": 1797414258103.917,
+      "GPU_Latency_ms": 6.107,
+      "E2E_Latency_ms": 19.752,
       "MOTA": 36.9,
       "IDF1": 38.97,
       "HOTA": 28.074,
@@ -21,8 +21,8 @@
     "dut20_exit_disabled_nwd": {
       "exit_rate_%": 0.0,
       "GFLOPs": 36.04,
-      "GPU_Latency_ms": 1797414258099.739,
-      "E2E_Latency_ms": 1797414258113.829,
+      "GPU_Latency_ms": 6.116,
+      "E2E_Latency_ms": 12.473,
       "MOTA": 36.91,
       "IDF1": 38.97,
       "HOTA": 28.074,

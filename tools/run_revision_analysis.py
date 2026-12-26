@@ -233,9 +233,9 @@ def run_tracker_on_cached(
         if tracker_name == "bytetrack":
             return BYTETracker(t_args, distance_metric=distance)
         elif tracker_name == "sort":
-            return Sort(det_thresh=track_thresh, max_age=track_buffer)
+            return Sort(det_thresh=track_thresh, max_age=track_buffer, iou_threshold=0.03)
         elif tracker_name == "ocsort":
-            return OCSort(det_thresh=track_thresh, max_age=track_buffer)
+            return OCSort(det_thresh=track_thresh, max_age=track_buffer, iou_threshold=0.03)
         raise ValueError(tracker_name)
 
     results_by_seq = defaultdict(list)
