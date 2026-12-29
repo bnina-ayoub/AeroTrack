@@ -1,0 +1,4 @@
+exit_layer,stride,early_head_decode_stride,exit_rate_%,early_exits,total_frames,MOTA_%,IDF1_%,HOTA_%,DetA_%,AssA_%,IDS,FP,FN,AP50_%,AP50_95_%,GPU_Latency_ms,E2E_Latency_ms,EE_empty,EE_confident,Full_no_conf,Full_large_area,Full_uncertain
+"dark3 (stride 8, AeroTrack TRT FP16)",8,8,30.76,1770,5754,76.51,85.05,63.94,58.07,71.58,35,1386,7493,87.77,42.21,5.842,13.121,5,1765,19,1390,2575
+"dark4 (stride 16, early_head strides=[8])",16,8,83.79,4821,5754,16.91,28.65,21.972,13.201,36.97,35,214,31283,22.99,10.72,10.733,20.767,4687,134,903,0,30
+"dark5 (stride 32, early_head strides=[8])",32,8,97.97,5637,5754,3.93,7.72,11.198,3.102,40.467,1,47,36408,5.84,2.53,9.902,18.172,5637,0,117,0,0
