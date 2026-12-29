@@ -1,11 +1,10 @@
-# TODO: Update with exact module version
 numpy
 torch>=1.7
-opencv_python
+torchvision>=0.10.0
+opencv-python
 loguru
 scikit-image
 tqdm
-torchvision>=0.10.0
 Pillow
 thop
 ninja
@@ -15,8 +14,10 @@ lap
 motmetrics
 filterpy
 h5py
-torch
 pycocotools
 cython_bbox
 psutil
 timm
+matplotlib
+pandas
+git+https://github.com/JonathonLuiten/TrackEval.git

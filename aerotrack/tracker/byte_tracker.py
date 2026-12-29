@@ -150,18 +150,28 @@ class BYTETracker(object):
         self.frame_id = 0
         self.args = args
         self.distance_metric = distance_metric
+        self.nwd_c = float(getattr(args, "nwd_c", 12.8))
+        self.cbiou_b = float(getattr(args, "cbiou_b", 0.3))
+        self.cbiou_b2 = float(getattr(args, "cbiou_b2", 0.5))
         #self.det_thresh = args.track_thresh
         self.det_thresh = args.track_thresh + 0.1
         self.buffer_size = int(frame_rate / 30.0 * args.track_buffer)
         self.max_time_lost = self.buffer_size
         self.kalman_filter = KalmanFilter()
 
-    def _get_distance_func(self):
-        """Get the appropriate distance function based on the metric."""
+    def _compute_distance(self, atracks, btracks, stage=1):
+        """Compute association cost matrix using the configured metric."""
         if self.distance_metric == "iou":
-            return matching.iou_distance
+            return matching.iou_distance(atracks, btracks)
+        elif self.distance_metric == "cbiou":
+            buf = self.cbiou_b if stage == 1 else self.cbiou_b2
+            return matching.cbiou_distance(atracks, btracks, buffer_ratio=buf)
+        elif self.distance_metric == "giou":
+            return matching.giou_distance(atracks, btracks)
+        elif self.distance_metric == "diou":
+            return matching.diou_distance(atracks, btracks)
         else:
-            return matching.nwd_distance
+            return matching.nwd_distance(atracks, btracks, C=self.nwd_c)
 
     def update(self, output_results, img_info, img_size):
         self.frame_id += 1
@@ -170,16 +180,21 @@ class BYTETracker(object):
         lost_stracks = []
         removed_stracks = []
 
-        if output_results.shape[1] == 5:
-            scores = output_results[:, 4]
-            bboxes = output_results[:, :4]
+        if output_results is None or len(output_results) == 0:
+            scores = np.empty((0,), dtype=np.float64)
+            bboxes = np.empty((0, 4), dtype=np.float64)
         else:
-            output_results = output_results.cpu().numpy()
-            scores = output_results[:, 4] * output_results[:, 5]
-            bboxes = output_results[:, :4]  # x1y1x2y2
-        img_h, img_w = img_info[0], img_info[1]
-        scale = min(img_size[0] / float(img_h), img_size[1] / float(img_w))
-        bboxes /= scale
+            if hasattr(output_results, "cpu"):
+                output_results = output_results.cpu().numpy()
+            if output_results.shape[1] == 5:
+                scores = output_results[:, 4]
+                bboxes = output_results[:, :4].copy()
+            else:
+                scores = output_results[:, 4] * output_results[:, 5]
+                bboxes = output_results[:, :4].copy()  # x1y1x2y2
+            img_h, img_w = img_info[0], img_info[1]
+            scale = min(img_size[0] / float(img_h), img_size[1] / float(img_w))
+            bboxes /= scale
 
         remain_inds = scores > self.args.track_thresh
         inds_low = scores > 0.1
@@ -211,8 +226,7 @@ class BYTETracker(object):
         strack_pool = joint_stracks(tracked_stracks, self.lost_stracks)
         # Predict the current location with KF
         STrack.multi_predict(strack_pool)
-        distance_func = self._get_distance_func()
-        dists = distance_func(strack_pool, detections)
+        dists = self._compute_distance(strack_pool, detections, stage=1)
         if not self.args.mot20:
             dists = matching.fuse_score(dists, detections)
         matches, u_track, u_detection = matching.linear_assignment(dists, thresh=self.args.match_thresh)
@@ -236,8 +250,7 @@ class BYTETracker(object):
         else:
             detections_second = []
         r_tracked_stracks = [strack_pool[i] for i in u_track if strack_pool[i].state == TrackState.Tracked]
-        distance_func = self._get_distance_func()
-        dists = distance_func(r_tracked_stracks, detections_second)
+        dists = self._compute_distance(r_tracked_stracks, detections_second, stage=2)
         matches, u_track, u_detection_second = matching.linear_assignment(dists, thresh=0.5)
         for itracked, idet in matches:
             track = r_tracked_stracks[itracked]
@@ -257,8 +270,7 @@ class BYTETracker(object):
 
         '''Deal with unconfirmed tracks, usually tracks with only one beginning frame'''
         detections = [detections[i] for i in u_detection]
-        distance_func = self._get_distance_func()
-        dists = distance_func(unconfirmed, detections)
+        dists = self._compute_distance(unconfirmed, detections, stage=1)
         if not self.args.mot20:
             dists = matching.fuse_score(dists, detections)
         matches, u_unconfirmed, u_detection = matching.linear_assignment(dists, thresh=0.7)
@@ -292,7 +304,13 @@ class BYTETracker(object):
         self.lost_stracks.extend(lost_stracks)
         self.lost_stracks = sub_stracks(self.lost_stracks, self.removed_stracks)
         self.removed_stracks.extend(removed_stracks)
-        self.tracked_stracks, self.lost_stracks = remove_duplicate_stracks(self.tracked_stracks, self.lost_stracks, self.distance_metric)
+        self.tracked_stracks, self.lost_stracks = remove_duplicate_stracks(
+            self.tracked_stracks,
+            self.lost_stracks,
+            self.distance_metric,
+            nwd_c=self.nwd_c,
+            cbiou_b=self.cbiou_b,
+        )
         # get scores of lost tracks
         output_stracks = [track for track in self.tracked_stracks if track.is_activated]
 
@@ -322,11 +340,17 @@ def sub_stracks(tlista, tlistb):
             del stracks[tid]
     return list(stracks.values())
 
-def remove_duplicate_stracks(stracksa, stracksb, distance_metric="nwd"):
+def remove_duplicate_stracks(stracksa, stracksb, distance_metric="nwd", nwd_c=12.8, cbiou_b=0.3):
     if distance_metric == "iou":
         pdist = matching.iou_distance(stracksa, stracksb)
+    elif distance_metric == "cbiou":
+        pdist = matching.cbiou_distance(stracksa, stracksb, buffer_ratio=cbiou_b)
+    elif distance_metric == "giou":
+        pdist = matching.giou_distance(stracksa, stracksb)
+    elif distance_metric == "diou":
+        pdist = matching.diou_distance(stracksa, stracksb)
     else:
-        pdist = matching.nwd_distance(stracksa, stracksb)
+        pdist = matching.nwd_distance(stracksa, stracksb, C=nwd_c)
     pairs = np.where(pdist < 0.15)
     dupa, dupb = list(), list()
     for p, q in zip(*pairs):

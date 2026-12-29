@@ -1,0 +1,54 @@
+2026-12-16 15:52:55.419 | INFO     | __main__:main:351 - Platform Info: {'os': 'Linux', 'arch': 'x86_64', 'python': '3.12.16', 'jetson_model': 'none', 'gpu_name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'cuda_cc': 'sm_120', 'torch': '2.13.0+cu130', 'tensorrt': '11.2.1.2'}
+2026-12-16 15:52:55.419 | INFO     | __main__:main:352 - Args: Namespace(experiment_name='dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd', name=None, dist_backend='nccl', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/dut_anti_uav.py', fp16=True, fuse=True, trt=True, trt_mode='dual', trt_early='engines/rtx5050_trt11/early_stage_fp16.trt', trt_deep='engines/rtx5050_trt11/deep_stage_fp16.trt', trt_single='engines/rtx5050_trt11/baseline_single_fp16.trt', exit_mode=None, strict_empty_exit=True, torchscript=False, test=False, speed=False, opts=['output_dir', 'results/revision_rtx5050/dut_full20', 'data_num_workers', '0', 'decision_gate_max_area', '524.0'], ckpt=None, conf=0.01, nms=0.69, tsize=640, seed=None, warmup_frames=20, track_thresh=0.6, track_buffer=30, match_thresh=0.97, min_box_area=50, mot20=False, distance='nwd', nwd_c=12.8, cbiou_b=0.3, cbiou_b2=0.5, tracker='bytetrack', reid_weights='weights/pretrained/ckpt.t7', save_vis=False, vis_output=None, vis_video=False, vis_fps=30, early_exit=True, monitor_energy=False, compute_hota=True)
+2026-12-16 15:52:56.118 | INFO     | __main__:main:364 - Model Summary: Params: 10.70M, FLOPs: 18.02G
+2026-12-16 15:52:56.177 | INFO     | aerotrack.data.datasets.mot:__init__:41 - DEBUG: Chemin complet du fichier JSON chargé : dataset/DUT Anti-UAV/annotations/test.json
+2026-12-16 15:52:56.177 | INFO     | aerotrack.data.datasets.mot:__init__:42 - DEBUG: Le fichier existe ? True
+2026-12-16 15:52:56.177 | INFO     | aerotrack.data.datasets.mot:__init__:43 - DEBUG: Taille du fichier : 7340044 octets
+2026-12-16 15:52:56.178 | INFO     | aerotrack.data.datasets.mot:__init__:45 - loading annotations into memory...
+2026-12-16 15:52:56.231 | INFO     | aerotrack.data.datasets.mot:__init__:45 - Done (t=0.05s)
+2026-12-16 15:52:56.231 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-12-16 15:52:56.239 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-12-16 15:52:56.405 | INFO     | __main__:main:394 - Loading Dual-Engine TensorRT Pipeline (engines/rtx5050_trt11/early_stage_fp16.trt, engines/rtx5050_trt11/deep_stage_fp16.trt)...
+2026-12-16 15:58:20.263 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video01.txt
+2026-12-16 15:58:20.266 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video02.txt
+2026-12-16 15:58:20.267 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video03.txt
+2026-12-16 15:58:20.268 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video04.txt
+2026-12-16 15:58:20.269 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video05.txt
+2026-12-16 15:58:20.270 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video06.txt
+2026-12-16 15:58:20.271 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video07.txt
+2026-12-16 15:58:20.271 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video08.txt
+2026-12-16 15:58:20.276 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video09.txt
+2026-12-16 15:58:20.281 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video10.txt
+2026-12-16 15:58:20.284 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video11.txt
+2026-12-16 15:58:20.285 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video12.txt
+2026-12-16 15:58:20.288 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video13.txt
+2026-12-16 15:58:20.288 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video14.txt
+2026-12-16 15:58:20.288 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video15.txt
+2026-12-16 15:58:20.290 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video16.txt
+2026-12-16 15:58:20.292 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video17.txt
+2026-12-16 15:58:20.296 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video18.txt
+2026-12-16 15:58:20.305 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video19.txt
+2026-12-16 15:58:20.310 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/dut_full20/dut20_ee_calibrated_524_nwd_bytetrack_early_exit_nwd/track_results/video20.txt
+2026-12-16 15:58:20.879 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - Loading and preparing results...
+2026-12-16 15:58:21.067 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - DONE (t=0.19s)
+2026-12-16 15:58:21.067 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-16 15:58:21.286 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-16 15:58:22.095 | INFO     | __main__:main:495 - 
+Average forward time: 5.53 ms, Average track time: 0.25 ms, Average inference time: 5.78 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.055
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.196
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.012
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.260
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.054
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.045
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.117
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.125
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.126
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.279
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.125
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.089
+
+2026-12-16 15:58:22.120 | INFO     | __main__:main:547 - Early exits 3366/24804 (13.57%) | Effective GFLOPs: 32.98 | Reduction vs Full: 8.50%
+2026-12-16 15:58:22.302 | INFO     | __main__:compare_dataframes:135 - Comparing groundtruth and test dataframes.
+2026-12-16 15:58:26.937 | INFO     | __main__:main:589 - TrackEval | HOTA: 27.86% | DetA: 28.33% | AssA: 27.57% | LocA: 72.18%
+2026-12-16 15:58:26.953 | INFO     | __main__:main:655 - Done | GPU Latency: 5.77 ms (173.2 FPS) | E2E Latency: 12.89 ms (77.6 FPS) | AP50: 19.56% | AP50:95: 5.53%

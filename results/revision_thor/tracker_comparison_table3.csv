@@ -1,0 +1,5 @@
+exit_rate_%,GFLOPs,IDF1,MOTA,Recall,IDS,FP,FN,MT,ML,HOTA,DetA,AssA,LocA,detector_mode,tracker,detection_source
+0.0,36.04,77.29,71.66,73.8,118,695,9943,163,80,58.99,54.14,65.92,79.32,Full-path detections,SORT,Full-path detections
+0.0,36.04,77.68,71.63,73.83,90,747,9930,164,78,59.45,54.51,66.41,79.6,Full-path detections,OCSORT,Full-path detections
+30.59,29.13,75.93,70.9,73.1,149,684,10208,162,79,57.94,53.63,64.05,79.47,Early-exit detections,SORT,Early-exit detections
+30.59,29.13,76.85,70.3,72.89,116,869,10287,163,77,58.18,53.59,64.36,79.43,Early-exit detections,OCSORT,Early-exit detections

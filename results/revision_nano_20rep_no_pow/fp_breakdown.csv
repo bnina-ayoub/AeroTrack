@@ -1,0 +1,5 @@
+config,TP_at_0.50,FP_total,FP_localization_iou_0.1_to_0.5,FP_near_target_dist<=20px,FP_true_background,pct_localization_or_near,pct_true_background
+full_iou,29831,986,758,0,228,76.9,23.1
+full_nwd,29925,1044,814,1,229,78.1,21.9
+ee_iou,30223,1296,949,0,347,73.2,26.8
+ee_nwd,30380,1388,996,2,390,71.9,28.1

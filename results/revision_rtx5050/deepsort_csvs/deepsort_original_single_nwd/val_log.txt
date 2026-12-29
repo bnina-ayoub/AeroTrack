@@ -1,0 +1,70 @@
+2026-12-16 15:59:16.041 | INFO     | __main__:main:351 - Platform Info: {'os': 'Linux', 'arch': 'x86_64', 'python': '3.12.16', 'jetson_model': 'none', 'gpu_name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'cuda_cc': 'sm_120', 'torch': '2.13.0+cu130', 'tensorrt': '11.2.1.2'}
+2026-12-16 15:59:16.042 | INFO     | __main__:main:352 - Args: Namespace(experiment_name='ctrl_table3_deepsort_original_single_nwd', name=None, dist_backend='nccl', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/aerotrack_proposed.py', fp16=True, fuse=True, trt=True, trt_mode='single_baseline', trt_early='early_stage_fp16.trt', trt_deep='deep_stage_fp16.trt', trt_single='engines/rtx5050_trt11/baseline_single_fp16.trt', exit_mode=None, strict_empty_exit=True, torchscript=False, test=False, speed=False, opts=['output_dir', 'results/revision_rtx5050/deepsort', 'data_num_workers', '0'], ckpt=None, conf=0.01, nms=0.69, tsize=640, seed=None, warmup_frames=20, track_thresh=0.6, track_buffer=30, match_thresh=0.97, min_box_area=50, mot20=False, distance='nwd', nwd_c=12.8, cbiou_b=0.3, cbiou_b2=0.5, tracker='deepsort', reid_weights='weights/pretrained/ckpt.t7', save_vis=False, vis_output=None, vis_video=False, vis_fps=30, early_exit=False, monitor_energy=False, compute_hota=True)
+2026-12-16 15:59:16.470 | INFO     | __main__:main:364 - Model Summary: Params: 10.09M, FLOPs: 14.12G
+2026-12-16 15:59:16.519 | INFO     | aerotrack.data.datasets.mot:__init__:41 - DEBUG: Chemin complet du fichier JSON chargé : dataset/UAVSwarm/annotations/test.json
+2026-12-16 15:59:16.519 | INFO     | aerotrack.data.datasets.mot:__init__:42 - DEBUG: Le fichier existe ? True
+2026-12-16 15:59:16.519 | INFO     | aerotrack.data.datasets.mot:__init__:43 - DEBUG: Taille du fichier : 6452593 octets
+2026-12-16 15:59:16.519 | INFO     | aerotrack.data.datasets.mot:__init__:45 - loading annotations into memory...
+2026-12-16 15:59:16.563 | INFO     | aerotrack.data.datasets.mot:__init__:45 - Done (t=0.04s)
+2026-12-16 15:59:16.563 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-12-16 15:59:16.567 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-12-16 15:59:16.701 | INFO     | __main__:main:391 - Loading Original Single-Engine TensorRT Baseline (engines/rtx5050_trt11/baseline_single_fp16.trt)...
+2026-12-16 16:01:59.590 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-02.txt
+2026-12-16 16:01:59.597 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-04.txt
+2026-12-16 16:01:59.602 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-06.txt
+2026-12-16 16:01:59.603 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-08.txt
+2026-12-16 16:01:59.605 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-10.txt
+2026-12-16 16:01:59.606 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-12.txt
+2026-12-16 16:01:59.611 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-14.txt
+2026-12-16 16:01:59.614 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-16.txt
+2026-12-16 16:01:59.615 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-18.txt
+2026-12-16 16:01:59.615 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-20.txt
+2026-12-16 16:01:59.616 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-22.txt
+2026-12-16 16:01:59.616 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-24.txt
+2026-12-16 16:01:59.616 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-26.txt
+2026-12-16 16:01:59.619 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-28.txt
+2026-12-16 16:01:59.619 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-30.txt
+2026-12-16 16:01:59.620 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-32.txt
+2026-12-16 16:01:59.620 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-34.txt
+2026-12-16 16:01:59.622 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-36.txt
+2026-12-16 16:01:59.622 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-38.txt
+2026-12-16 16:01:59.625 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-40.txt
+2026-12-16 16:01:59.632 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-42.txt
+2026-12-16 16:01:59.633 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-44.txt
+2026-12-16 16:01:59.636 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-46.txt
+2026-12-16 16:01:59.639 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-48.txt
+2026-12-16 16:01:59.640 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-50.txt
+2026-12-16 16:01:59.644 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-52.txt
+2026-12-16 16:01:59.645 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-54.txt
+2026-12-16 16:01:59.647 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-56.txt
+2026-12-16 16:01:59.648 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-58.txt
+2026-12-16 16:01:59.649 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-60.txt
+2026-12-16 16:01:59.650 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-62.txt
+2026-12-16 16:01:59.651 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-64.txt
+2026-12-16 16:01:59.652 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-66.txt
+2026-12-16 16:01:59.652 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-68.txt
+2026-12-16 16:01:59.653 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-70.txt
+2026-12-16 16:01:59.655 | INFO     | aerotrack.evaluators.mot_evaluator:write_results:37 - saving results to /home/bninaos/UAV-Tracking-Project/AeroTrack/results/revision_rtx5050/deepsort/ctrl_table3_deepsort_original_single_nwd/track_results/UAVSwarm-72.txt
+2026-12-16 16:01:59.895 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - Loading and preparing results...
+2026-12-16 16:01:59.969 | INFO     | aerotrack.evaluators.mot_evaluator:evaluate_prediction:462 - DONE (t=0.07s)
+2026-12-16 16:01:59.969 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-16 16:01:59.984 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-16 16:02:00.459 | INFO     | __main__:main:495 - 
+Average forward time: 5.33 ms, Average track time: 10.38 ms, Average inference time: 15.71 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.434
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.894
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.368
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.424
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.496
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.346
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.089
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.428
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.501
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.493
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.559
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.354
+
+2026-12-16 16:02:00.464 | INFO     | __main__:main:538 - Original Single-Engine Baseline | Effective GFLOPs: 28.24 (0% overhead vs itself)
+2026-12-16 16:02:00.803 | INFO     | __main__:compare_dataframes:135 - Comparing groundtruth and test dataframes.
+2026-12-16 16:02:03.165 | INFO     | __main__:main:589 - TrackEval | HOTA: 58.58% | DetA: 54.97% | AssA: 63.84% | LocA: 78.91%
+2026-12-16 16:02:03.180 | INFO     | __main__:main:655 - Done | GPU Latency: 15.56 ms (64.2 FPS) | E2E Latency: 27.78 ms (36.0 FPS) | AP50: 89.37% | AP50:95: 43.43%

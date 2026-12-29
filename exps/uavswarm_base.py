@@ -15,7 +15,7 @@ class UAVSwarmBaseExperiment(YoloXBaseExperiment):
         self.nmsthre = 0.7
         self.data_dir = "dataset/UAVSwarm"
         self.train_ann = "train.json"
-        self.val_ann = "val_half.json"
+        self.val_ann = "test.json"
         self.data_num_workers = 2
         self.random_size = None
         self.max_epoch = 65
@@ -80,11 +80,12 @@ class UAVSwarmBaseExperiment(YoloXBaseExperiment):
 
     def get_eval_loader(self, batch_size, is_distributed, testdev=False, legacy=False):
         from aerotrack.data import MOTDataset, ValTransform
+        eval_split = "test" if self.val_ann == "test.json" else "train"
         val_dataset = MOTDataset(
             data_dir=self.data_dir,
             json_file=self.val_ann,
             img_size=self.test_size,
-            name="train",
+            name=eval_split,
             preproc=ValTransform(),
         )
         sampler = torch.utils.data.SequentialSampler(val_dataset)

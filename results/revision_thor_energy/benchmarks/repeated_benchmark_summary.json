@@ -1,0 +1,298 @@
+{
+  "platform": {
+    "os": "Linux",
+    "arch": "aarch64",
+    "python": "3.12.3",
+    "jetson_model": "NVIDIA Jetson AGX Thor Developer Kit",
+    "gpu_name": "NVIDIA Thor",
+    "cuda_cc": "sm_110",
+    "torch": "2.16.0+cu132",
+    "tensorrt": "11.4.1.31"
+  },
+  "repeats": 20,
+  "order": "interleaved",
+  "configs": {
+    "original_single_nwd": {
+      "n_completed": 20,
+      "gpu_latency_ms": {
+        "mean": 4.578,
+        "std": 0.048
+      },
+      "gpu_fps": 218.45,
+      "gpu_min_ms": {
+        "mean": 3.813,
+        "std": 0.044
+      },
+      "gpu_p95_ms": {
+        "mean": 5.191,
+        "std": 0.061
+      },
+      "gpu_p99_ms": {
+        "mean": 5.295,
+        "std": 0.058
+      },
+      "gpu_max_ms": {
+        "mean": 7.087,
+        "std": 1.052
+      },
+      "e2e_latency_ms": {
+        "mean": 13.047,
+        "std": 0.088
+      },
+      "e2e_fps": 76.65,
+      "e2e_p99_ms": {
+        "mean": 39.202,
+        "std": 0.322
+      },
+      "high_exit_13seqs_gpu_ms": {
+        "mean": 4.596,
+        "std": 0.048
+      },
+      "high_exit_13seqs_e2e_ms": {
+        "mean": 18.005,
+        "std": 0.119
+      },
+      "low_exit_23seqs_gpu_ms": {
+        "mean": 4.564,
+        "std": 0.049
+      },
+      "exited_frame_gpu_ms": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "full_frame_gpu_ms": {
+        "mean": 4.578,
+        "std": 0.048
+      },
+      "avg_power_w": {
+        "mean": 41.896,
+        "std": 0.71
+      },
+      "energy_total_j": {
+        "mean": 3364.928,
+        "std": 57.223
+      },
+      "active_energy_per_frame_mj": {
+        "mean": 546.612,
+        "std": 9.593
+      },
+      "avg_gpu_clock_mhz": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "peak_gpu_temp_c": 42.3,
+      "throttling_runs": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "idf1": 84.97,
+      "mota": 76.22
+    },
+    "exit_disabled_nwd": {
+      "n_completed": 20,
+      "gpu_latency_ms": {
+        "mean": 4.924,
+        "std": 0.048
+      },
+      "gpu_fps": 203.07,
+      "gpu_min_ms": {
+        "mean": 4.169,
+        "std": 0.047
+      },
+      "gpu_p95_ms": {
+        "mean": 5.553,
+        "std": 0.063
+      },
+      "gpu_p99_ms": {
+        "mean": 5.659,
+        "std": 0.055
+      },
+      "gpu_max_ms": {
+        "mean": 7.174,
+        "std": 0.983
+      },
+      "e2e_latency_ms": {
+        "mean": 13.404,
+        "std": 0.06
+      },
+      "e2e_fps": 74.6,
+      "e2e_p99_ms": {
+        "mean": 39.549,
+        "std": 0.265
+      },
+      "high_exit_13seqs_gpu_ms": {
+        "mean": 4.946,
+        "std": 0.041
+      },
+      "high_exit_13seqs_e2e_ms": {
+        "mean": 18.372,
+        "std": 0.083
+      },
+      "low_exit_23seqs_gpu_ms": {
+        "mean": 4.909,
+        "std": 0.054
+      },
+      "exited_frame_gpu_ms": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "full_frame_gpu_ms": {
+        "mean": 4.924,
+        "std": 0.048
+      },
+      "avg_power_w": {
+        "mean": 43.255,
+        "std": 0.838
+      },
+      "energy_total_j": {
+        "mean": 3564.458,
+        "std": 65.308
+      },
+      "active_energy_per_frame_mj": {
+        "mean": 579.787,
+        "std": 10.496
+      },
+      "avg_gpu_clock_mhz": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "peak_gpu_temp_c": 43.4,
+      "throttling_runs": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "idf1": 84.97,
+      "mota": 76.22
+    },
+    "aerotrack_ee_nwd": {
+      "n_completed": 20,
+      "gpu_latency_ms": {
+        "mean": 4.713,
+        "std": 0.055
+      },
+      "gpu_fps": 212.17,
+      "gpu_min_ms": {
+        "mean": 2.612,
+        "std": 0.051
+      },
+      "gpu_p95_ms": {
+        "mean": 5.941,
+        "std": 0.068
+      },
+      "gpu_p99_ms": {
+        "mean": 6.052,
+        "std": 0.071
+      },
+      "gpu_max_ms": {
+        "mean": 134.311,
+        "std": 84.461
+      },
+      "e2e_latency_ms": {
+        "mean": 13.214,
+        "std": 0.073
+      },
+      "e2e_fps": 75.68,
+      "e2e_p99_ms": {
+        "mean": 39.721,
+        "std": 0.248
+      },
+      "high_exit_13seqs_gpu_ms": {
+        "mean": 4.238,
+        "std": 0.055
+      },
+      "high_exit_13seqs_e2e_ms": {
+        "mean": 17.638,
+        "std": 0.085
+      },
+      "low_exit_23seqs_gpu_ms": {
+        "mean": 5.051,
+        "std": 0.062
+      },
+      "exited_frame_gpu_ms": {
+        "mean": 3.253,
+        "std": 0.058
+      },
+      "full_frame_gpu_ms": {
+        "mean": 5.378,
+        "std": 0.057
+      },
+      "avg_power_w": {
+        "mean": 42.287,
+        "std": 0.848
+      },
+      "energy_total_j": {
+        "mean": 3452.427,
+        "std": 65.952
+      },
+      "active_energy_per_frame_mj": {
+        "mean": 558.767,
+        "std": 11.047
+      },
+      "avg_gpu_clock_mhz": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "peak_gpu_temp_c": 42.2,
+      "throttling_runs": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "idf1": 85.14,
+      "mota": 76.47
+    }
+  }
+}
