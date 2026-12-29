@@ -2,13 +2,12 @@
 
 AeroTrack is a UAV multi-object tracking framework built on top of YOLOX + ByteTrack, with dynamic early-exit routing for compute-efficient inference in easy frames while keeping full-capacity processing for ambiguous scenes.
 
-> **Paper status:** pre-publication.
-> **Paper link (to be updated):** `TBD`
+> **Paper status:** under review.
 
 ## Highlights
 
 - Dynamic routing with an early-exit branch and decision gate.
-- UAV-focused tracking pipeline with IoU and NWD association options.
+- UAV-focused tracking pipeline with IoU, GIoU, DIoU, C-BIoU, and NWD association.
 - Built-in evaluation outputs for MOT metrics, latency, FPS, energy, and routing statistics.
 - TensorRT dual-engine path for edge deployment.
 
@@ -17,84 +16,59 @@ AeroTrack is a UAV multi-object tracking framework built on top of YOLOX + ByteT
 ![AeroTrack Architecture](docs/assets/aerotrack_main_arch.png)
 
 
-## Paper results (v1.0)
+## Paper results
 
-These are the values reported in Table V of the paper. The workstation and
-Jetson measurements are kept separate because they are not directly
-comparable.
+Results of the revised paper. [`results/README.md`](results/README.md) lists the file behind each table.
+The results of the first version are in the tags `v1.0-paper` and `v1.0-later-run`.
 
-### UAVSwarm workstation
+### Tracking on UAVSwarm (36 test sequences, 5,754 frames)
 
-| Architecture | Distance | Min latency (ms) | Mean latency (ms) | Max latency (ms) | FPS | Mean power (W) | Total energy (J) |
-|:---|:---|---:|---:|---:|---:|---:|---:|
-| Baseline | IoU | 6.7 | 8.5 | 215.0 | 117.2 | 33.1 | 1983.9 |
-| Baseline | NWD | 6.4 | 8.5 | 208.0 | 117.9 | 33.2 | 1983.9 |
-| Early Exit | IoU | 2.9 | 7.7 | 199.2 | 130.7 | 33.0 | 1807.1 |
-| **AeroTrack** | **NWD** | **2.9** | **7.7** | **213.0** | **130.7** | **32.8** | **1821.6** |
+ByteTrack association, same matching threshold (0.97) in all rows, workstation.
 
-### Jetson
+| Early exit | Association | GFLOPs/frame | MOTA (%) | IDF1 (%) | HOTA (%) | IDS | FP | FN |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|
+| Disabled | IoU | 36.04 | 76.0 | 84.4 | 63.8 | 27 | 972 | 8,125 |
+| Disabled | NWD | 36.04 | 76.1 | 84.9 | 64.1 | 21 | 1,030 | 8,027 |
+| Enabled | IoU | 29.09 | 76.3 | 83.8 | 63.2 | 48 | 1,292 | 7,663 |
+| **Enabled** | **NWD (AeroTrack)** | **29.09** | **76.5** | **85.1** | **63.9** | **35** | **1,386** | **7,493** |
 
-| Architecture | Distance | Min latency (ms) | Mean latency (ms) | Max latency (ms) | FPS | Mean power (W) | Total energy (J) |
-|:---|:---|---:|---:|---:|---:|---:|---:|
-| Baseline | IoU | 178.1 | 187.9 | 226.4 | 5.3 | 6.4 | 8924.9 |
-| Baseline | NWD | 188.5 | 199.1 | 243.0 | 5.0 | 6.6 | 9641.3 |
-| Early Exit | IoU | 68.6 | 157.1 | 230.1 | 6.4 | 6.3 | 7754.4 |
-| **AeroTrack** | **NWD** | **65.8** | **152.6** | **240.6** | **6.6** | **6.2** | **7389.6** |
+The original detector, without an exit head, needs 28.24 GFLOPs per frame.
 
-## Later run (2026-09-02)
+### Latency and energy (NWD, mean of 20 runs, ± standard deviation between runs)
 
-This later workstation run reported 9.0/8.2 ms mean latency rather than the
-Table V values above. The relative AeroTrack gain remained about 9%; the
-difference is run-to-run variation, not a change to the method.
+| Platform | Detector | Pipeline latency (ms) | High-exit sequences (ms) | End-to-end (ms) | Energy (mJ/frame) |
+|:---|:---|---:|---:|---:|---:|
+| RTX 5050 Laptop | Original | 5.90 ± 0.33 | 5.76 | 13.7 | 340.0 |
+| | Exit disabled | 6.74 ± 0.20 | 6.54 | 14.2 | 374.6 |
+| | AeroTrack | 5.84 ± 0.25 | 4.83 | 13.1 | 326.4 |
+| Jetson Nano | Original | 154.8 ± 3.8 | 154.0 | 203.1 | 1038.2 |
+| | Exit disabled | 175.2 ± 3.6 | 174.3 | 223.8 | 1172.2 |
+| | AeroTrack | 144.5 ± 3.2 | 117.1 | 192.6 | 968.0 |
+| Jetson AGX Thor | Original | 4.58 ± 0.05 | 4.60 | 13.0 | 546.6 |
+| | Exit disabled | 4.92 ± 0.05 | 4.95 | 13.4 | 579.8 |
+| | AeroTrack | 4.71 ± 0.05 | 4.24 | 13.2 | 558.8 |
 
-| Architecture | Distance | BCET (ms) | Avg (ms) | WCET (ms) | FPS | Peak (W) | Avg (W) | Total (J) | Frame (J) |
-|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Baseline | IoU | 6.8 | 9.0 | 190.8 | 111.2 | -- | 32.9 | 2013.1 | 0.40 |
-| Baseline | NWD | 6.6 | 8.9 | 201.7 | 111.9 | -- | 33.3 | 1997.4 | 0.40 |
-| Early Exit | IoU | 3.1 | 8.2 | 220.8 | 122.8 | -- | 32.9 | 1830.6 | 0.36 |
-| **AeroTrack** | **NWD** | **3.0** | **8.2** | **195.0** | **121.6** | **--** | **33.1** | **1842.2** | **0.37** |
+High-exit: the 13 sequences where more than 34.5% of the frames exit early.
+The energy on the Nano comes from 20 further runs. Power is the total board
+input on the Jetson boards and the GPU board on the workstation, so energy
+values are not comparable between these two groups.
 
-> **Note:** Profiling executed natively on the high-performance workstation utilizing dual FP16 TensorRT engines[cite: 3, 4, 5, 6]. Algorithmic footprint: 28.24 GFLOPs (full path) vs. 13.46 GFLOPs (P3 early exit)
-
-## Revision Results (N = 20 Interleaved Benchmark, RTX 5050 Laptop)
-
-Measured over `N = 20` interleaved round-robin repeats across all 5,754 UAVSwarm test frames (TensorRT 11.2 FP16, `64.0–68.0 °C` peak GPU temp, `1,943–1,970 MHz` config-mean GPU clock):
-
-| Architecture | Distance | GFLOPs | GPU Lat (ms) | GPU FPS | E2E Lat (ms) | E2E FPS | Power (W) | Energy/Frame (mJ) | 13 High-Exit Seqs GPU (ms) | IDF1 (%) | MOTA (%) |
-|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Original Single-Engine | IoU | 28.24 | 5.864 ± 0.188 | 170.53 | 13.137 ± 0.965 | 76.12 | 25.60 ± 1.13 | 335.33 ± 10.88 | 5.685 ± 0.146 | 80.62 | 75.33 |
-| Original Single-Engine | NWD | 28.24 | 5.899 ± 0.326 | 169.52 | 13.716 ± 2.694 | 72.91 | 25.17 ± 2.12 | 339.96 ± 22.70 | 5.763 ± 0.508 | 84.88 | 76.08 |
-| Exit-Disabled Dual-Path | IoU | 36.04 | 6.762 ± 0.195 | 147.88 | 14.138 ± 1.043 | 70.73 | 26.56 ± 1.13 | 374.36 ± 12.68 | 6.583 ± 0.170 | 80.62 | 75.33 |
-| Exit-Disabled Dual-Path | NWD | 36.04 | 6.737 ± 0.195 | 148.44 | 14.159 ± 1.060 | 70.63 | 26.54 ± 1.16 | 374.60 ± 12.60 | 6.543 ± 0.184 | 84.88 | 76.08 |
-| AeroTrack (Early-Exit) | IoU | 29.09 | 5.870 ± 0.245 | 170.36 | 13.160 ± 1.102 | 75.99 | 24.93 ± 1.21 | 326.80 ± 12.72 | 4.859 ± 0.245 | 80.84 | 75.80 |
-| **AeroTrack (Early-Exit)** | **NWD** | **29.09** | **5.842 ± 0.250** | **171.19** | **13.121 ± 1.092** | **76.21** | **24.97 ± 1.19** | **326.36 ± 13.08** | **4.827 ± 0.243** | **85.05** | **76.51** |
-
-### Association Metric & TrackEval Comparison (UAVSwarm, `TrackEval`)
-
-| Detection Source | Association | IDF1 (%) | MOTA (%) | HOTA (%) | DetA (%) | AssA (%) | IDS | FP | FN |
-|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full-path (Exit disabled) | IoU (`thresh=0.80`) | 80.62 | 75.33 | 61.86 | 56.91 | 68.72 | 74 | 939 | 8,348 |
-| Full-path (Exit disabled) | IoU (`thresh=0.97`) | 84.36 | 75.96 | 63.80 | 57.23 | 72.57 | 27 | 972 | 8,125 |
-| Full-path (Exit disabled) | GIoU (`thresh=0.97`) | 83.40 | 74.73 | 63.12 | 56.71 | 71.79 | 40 | 1,256 | 8,294 |
-| Full-path (Exit disabled) | DIoU (`thresh=0.97`) | 80.03 | 71.50 | 61.40 | 55.12 | 70.06 | 72 | 1,682 | 9,062 |
-| Full-path (Exit disabled) | C-BIoU (`b=0.5/0.7, thresh=0.97`) | 85.47 | 76.19 | 64.37 | 57.44 | 73.58 | 18 | 1,037 | 7,980 |
-| Full-path (Exit disabled) | NWD (`C=12.8, thresh=0.97`) | 84.88 | 76.08 | 64.09 | 57.38 | 73.05 | 21 | 1,030 | 8,027 |
-| Early-exit (AeroTrack) | IoU (`thresh=0.80`) | 80.84 | 75.80 | 61.68 | 57.58 | 67.28 | 96 | 1,223 | 7,864 |
-| Early-exit (AeroTrack) | IoU (`thresh=0.97`) | 83.76 | 76.27 | 63.18 | 57.84 | 70.17 | 48 | 1,292 | 7,663 |
-| Early-exit (AeroTrack) | GIoU (`thresh=0.97`) | 83.13 | 74.98 | 62.60 | 57.31 | 69.63 | 55 | 1,615 | 7,826 |
-| Early-exit (AeroTrack) | DIoU (`thresh=0.97`) | 79.45 | 70.97 | 60.62 | 55.32 | 67.80 | 86 | 2,150 | 8,781 |
-| Early-exit (AeroTrack) | C-BIoU (`b=0.5/0.7, thresh=0.97`) | 85.46 | 76.60 | 64.08 | 58.10 | 71.84 | 40 | 1,375 | 7,464 |
-| **Early-exit (AeroTrack)** | **NWD (`C=12.8, thresh=0.97`)** | **85.05** | **76.51** | **63.94** | **58.07** | **71.58** | **35** | **1,386** | **7,493** |
+> The IoU rows of `benchmarks*/per_run_metrics.csv` use a matching threshold of
+> 0.80 (80.6% IDF1), not 0.97 as in the table above (84.4%).
 
 ---
 
 ## Repository Layout
 
 ```text
-/home/runner/work/AeroTrack/AeroTrack
+AeroTrack/
 ├── aerotrack/              # Core library (models, tracker, evaluators, utils)
 ├── exps/                   # Experiment definitions
 ├── tools/                  # Train/eval/demo/data conversion scripts
+├── notebooks/              # Training notebooks used for the paper
+├── results/                # Results of the paper (see results/README.md)
+├── weights/                # Checkpoints (Git LFS)
+├── licenses/               # Third-party license texts
 ├── third_party/ByteTrack/  # Upstream submodule
 ├── docs/
 │   ├── assets/             # Figures
@@ -111,7 +85,7 @@ Measured over `N = 20` interleaved round-robin repeats across all 5,754 UAVSwarm
 ### 1) Environment
 
 ```bash
-cd /home/runner/work/AeroTrack/AeroTrack
+cd AeroTrack
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
@@ -132,7 +106,7 @@ git submodule update --init --recursive
 The default experiment expects:
 
 ```text
-/home/runner/work/AeroTrack/AeroTrack/dataset/UAVSwarm/
+dataset/UAVSwarm/
 ├── train/
 │   └── <sequence>/img1/*.jpg
 ├── test/
@@ -152,23 +126,21 @@ python tools/convert_mot_to_coco.py
 
 ## Training
 
-```bash
-python tools/train.py \
-  -f exps/aerotrack_proposed.py \
-  -d 1 \
-  -b 8 \
-  --epochs 65
-```
+The weights of the paper were trained with the two notebooks:
 
-The notebook-aligned default is 65 total epochs: 50 epochs with augmentation
-followed by a 15-epoch no-augmentation tail. The experiment config supplies
-these defaults automatically; `--epochs` can be used to override the total.
+1. `notebooks/detector_training.ipynb`: detector without the exit head, from
+   scratch, 50 epochs with Mosaic and MixUp, then 18 epochs without them.
+2. `notebooks/exit_head_training.ipynb`: exit head only, 30 epochs, with the
+   weights of the rest of the network frozen.
 
-To resume from checkpoint:
+`tools/train.py` trains the detector with a similar schedule (50 + 15 epochs by
+default). It was not used for the paper:
 
 ```bash
-python tools/train.py -f exps/aerotrack_proposed.py -d 1 -b 16 --resume -c /absolute/path/to/checkpoint.pth.tar
+python tools/train.py -f exps/aerotrack_proposed.py -d 1 -b 8 --epochs 65
 ```
+
+To resume, add `--resume -c /path/to/checkpoint.pth.tar`.
 
 ---
 
@@ -209,39 +181,20 @@ python tools/track.py -f exps/aerotrack_proposed.py -c /absolute/path/to/weights
 The selected tracker is included in the output directory name:
 `YOLOX_outputs/<experiment>_<tracker>_<mode>_<distance>/`.
 
-### Baseline vs AeroTrack comparisons
+### All configurations at once
 
-Run all 4 combinations (IoU/NWD × baseline/early-exit):
-
-```bash
-chmod +x run_evaluation.sh
-./run_evaluation.sh
-```
-
-### DUT Anti-UAV evaluation
-
-The evaluation script can regenerate a deterministic five-sequence subset of the DUT
-Anti-UAV dataset and then run all four IoU/NWD and baseline/Early Exit combinations:
+`run_evaluation.sh` needs TensorRT engines (see Steps 1 and 2 below) and the dataset name:
 
 ```bash
-./run_evaluation.sh
+TAG=$(python -c "from aerotrack.utils.platform import get_engine_tag as t; print(t())")
+ENGINES="--trt_early engines/$TAG/early_stage_fp16.trt --trt_deep engines/$TAG/deep_stage_fp16.trt"
+./run_evaluation.sh uavswarm $ENGINES
+./run_evaluation.sh dut $ENGINES       # all 20 DUT Anti-UAV sequences
 ```
 
-The default seed is `42`. The selected sequences are written to
-`dataset/DUT Anti-UAV/annotations/selected_sequences.json`, so the exact subset can
-be reused. To generate another reproducible subset:
-
-```bash
-python tools/format_dut_dataset.py --seed 42 --num-sequences 5
-python tools/track.py \
-  -f exps/dut_anti_uav.py \
-  -c /absolute/path/to/early_exit_weights.pth \
-  -d 1 -b 1 --tracker bytetrack --distance nwd --early_exit
-```
-
-The converted DUT data follows the same MOT-style layout as UAVSwarm:
-`test/<sequence>/img1/*.jpg`, `test/<sequence>/gt/gt.txt`, and
-`annotations/test.json`.
+The DUT Anti-UAV data is converted to the MOT layout of UAVSwarm by
+`tools/format_dut_dataset.py`. The paper uses all 20 sequences
+(`--num-sequences 20`). To reproduce Table IV, use `tools/eval_dut_full20.py` (Step 3).
 
 ---
 
@@ -264,7 +217,7 @@ pip install -v -e . --no-build-isolation
 
 # Jetson only: fix clocks so repeated runs are comparable, and log the power mode used
 sudo nvpmodel -q            # note the mode (e.g. MAXN)
-sudo jetson_clocks
+sudo jetson_clocks          # run again after every reboot
 ```
 
 The dataset is not included in git. The TensorRT conversion checkpoints
@@ -326,16 +279,16 @@ Results are written to `YOLOX_outputs/<experiment>_<tracker>_<mode>_<distance>/`
 
 - `results/<tag>/benchmarks/repeated_benchmark_summary.json` (`mean ± std` over `N=20` interleaved runs)
 - `results/<tag>/benchmarks/per_run_metrics.csv` (all `N × 6` individual run rows)
-- `results/<tag>/benchmarks/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `val_log.txt` for the median-latency repeat of each configuration, mirroring `results/jetson_nano_v1/`)
+- `results/<tag>/benchmarks/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `per_frame_latency_log.csv`, `val_log.txt` for the median-latency repeat of each configuration)
 - `results/<tag>/dut_full20/ablation_csvs/<config>/` (`early_exit_stats.csv`, `mot_evaluation_metrics.csv`, `val_log.txt` plus `dut_full20_summary.json`)
 - `results/<tag>/*.csv` (`pareto_sweep.csv`, `rule_ablation.csv`, `distance_comparison.csv`, `tracker_comparison_table3.csv`, `nwd_c_sensitivity.csv`, `fp_breakdown.csv`, `standalone_coco_ap.csv`, and `revision_analysis_summary.json`).
 
 ### What is measured differently per platform
 
-- **Power/energy** (`aerotrack/utils/energy.py`): Embedded ARM64 boards use `tegrastats` (`POM_5V_IN` on legacy JetPack 4, `VDD_IN` / `VIN_SYS_5V0` / `VDD_TOTAL` / `VDD_GPU_SOC` on modern JetPack 6+/7+ SoCs such as Orin/Thor); discrete GPUs use `nvidia-smi power.draw`. Numbers from different rails are not directly comparable, so report them separately.
+- **Power/energy** (`aerotrack/utils/energy.py`): Embedded ARM64 boards use `tegrastats` (`POM_5V_IN` on legacy JetPack 4, `VIN` on Thor, and `VDD_IN` or similar on other JetPack 6+/7+ boards); discrete GPUs use `nvidia-smi power.draw`. Numbers from different rails are not directly comparable, so report them separately.
 - **Throttling**: clocks, temperature and throttle flags are logged into `mot_evaluation_metrics.csv` (`Throttling_Detected`, `Throttle_Reasons`). Verify the edge board's power supply (e.g., barrel jack vs. USB) before trusting results.
 - **Early-exit count** can differ by a few frames between platforms because FP16 kernels differ; report it per platform.
-- The Isaac Sim closed loop (`ros2_ws/isaac_track.py`) needs a live Isaac Sim + ROS 2 session and is not part of the scripted benchmarks above.
+- **Closed loop:** the Isaac Sim and ROS 2 code is not in this repository. Only its metrics and plots are (`results/revision_rtx5050/`).
 
 ---
 
@@ -358,19 +311,31 @@ Key files:
 
 ## Citation
 
+See [`CITATION.cff`](CITATION.cff).
+
 ```bibtex
 @misc{aerotrack2026,
-  title={AeroTrack: Adaptive-Compute Visual Tracking
-for Counter-UAV Swarm Sensing},
-  author={Ayoub Bnina, Chadlia Jerad},
-  year={2026},
-  note={Preprint forthcoming. Link will be added upon publication.}
+  title  = {AeroTrack: Adaptive-Compute Visual Tracking for Counter-UAV Swarm Sensing},
+  author = {Bnina, Ayoub and Jerad, Chadlia},
+  year   = {2026},
+  note   = {Under review}
 }
 ```
 
 ---
 
+## License
+
+The AeroTrack code and results are under the [MIT License](LICENSE).
+Third-party components keep their own licenses, including GPL-3.0 for the SORT
+and DeepSORT baselines: see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+
+The datasets are not included:
+
+- [UAVSwarm](https://github.com/UAVSwarm/UAVSwarm-dataset): the repository states no license.
+- [DUT Anti-UAV](https://github.com/wangdongdut/DUT-Anti-UAV): the repository uses the Apache License 2.0.
+
 ## Acknowledgements
 
-- [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)
-- [ByteTrack](https://github.com/ifzhang/ByteTrack)
+This code builds on [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) and
+[ByteTrack](https://github.com/ifzhang/ByteTrack).

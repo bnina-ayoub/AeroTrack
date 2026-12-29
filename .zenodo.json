@@ -1,17 +1,16 @@
 {
   "title": "AeroTrack: Adaptive-Compute Visual Tracking for Counter-UAV Swarm Sensing",
-  "description": "AeroTrack source code and reproducibility metadata for the v1.0 paper results.",
+  "description": "AeroTrack source code and reproducibility metadata and results of the revised paper.",
   "creators": [
     {
-      "name": "Ayoub, Bnina"
+      "name": "Bnina, Ayoub"
     },
     {
       "name": "Jerad, Chadlia"
     }
   ],
   "license": "MIT",
-  "version": "1.0",
-  "publication_date": "2026-08-25",
+  "version": "2.0",
   "keywords": [
     "UAV tracking",
     "multi-object tracking",
