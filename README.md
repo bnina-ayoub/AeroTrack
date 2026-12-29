@@ -56,6 +56,16 @@ values are not comparable between these two groups.
 > The IoU rows of `benchmarks*/per_run_metrics.csv` use a matching threshold of
 > 0.80 (80.6% IDF1), not 0.97 as in the table above (84.4%).
 
+### Early-Exit Layer Comparison (Table II, UAVSwarm, NWD `thresh=0.97`)
+
+Logs archived under `results/revision_rtx5050/table2_strides/` (`table2_summary.csv`, `table2_summary.json`, `ablation_csvs/`).
+
+| Exit Layer | Exit Rate (%) | Exited / Total | MOTA (%) | IDF1 (%) | HOTA (%) | DetA (%) | AssA (%) | IDS | FP | FN | AP50 (%) |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`dark3` (stride 8, TRT ref.)** | **30.76** | **1,770 / 5,754** | **76.51** | **85.05** | **63.94** | **58.07** | **71.58** | **35** | **1,386** | **7,493** | **87.77** |
+| `dark4` (stride 16) | 83.79 | 4,821 / 5,754 | 16.91 | 28.65 | 21.97 | 13.20 | 36.97 | 35 | 214 | 31,283 | 22.99 |
+| `dark5` (stride 32) | 97.97 | 5,637 / 5,754 | 3.93 | 7.72 | 11.20 | 3.10 | 40.47 | 1 | 47 | 36,408 | 5.84 |
+
 ---
 
 ## Repository Layout
