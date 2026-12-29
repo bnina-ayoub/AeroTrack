@@ -1,6 +1,7 @@
 # Environnements virtuels
 venv/
 env/
+.venv/
 
 # Données et modèles lourds
 dataset/
@@ -15,8 +16,6 @@ __pycache__/
 *.pyc
 *.pyo
 .trt
-!deep_stage_fp16.trt
-!early_stage_fp16.trt
 .so
 # Fichiers système (Recommandé)
 .DS_Store
@@ -35,7 +34,8 @@ onnx/
 YOLOX_outputs_oct17_root/
 YOLOX_outputs_C12.8/
 other runs/
-results/*/benchmarks/bench_*/
+results/*/benchmarks*/bench_*/**
+!results/*/benchmarks*/bench_*/mot_evaluation_metrics.csv
 results/*/dut_full20/dut20_*/
 results/*/deepsort/
 results/*/tracks_*/
